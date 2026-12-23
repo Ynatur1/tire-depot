@@ -2,6 +2,6 @@
 
 Sitio web: https://ynatur1.github.io/tire-depot/
 
-Es una página estática: `index.html` y la carpeta `img/`. Los cambios en la rama `main` se publican solos con GitHub Pages.
+Es un sitio estático: `index.html` (inicio), `reencauchar.html` (ahorro y ambiente), `estilos.css` y la carpeta `img/`. Los cambios en la rama `main` se publican solos con GitHub Pages.
 
-Para cambiar el WhatsApp, el correo o el enlace del recorrido 360, busque `CONFIG` en `index.html`. Las bandas están en la lista `B` y sus fotos en `img/b/`.
+Para cambiar el WhatsApp, el correo o el enlace del recorrido 360, busque `CONFIG` en `index.html`; el WhatsApp también está en `reencauchar.html`. Las bandas están en la lista `B` y sus fotos en `img/b/`.

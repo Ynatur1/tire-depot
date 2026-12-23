@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuánto ahorra al reencauchar | Tire Depot</title>
+<meta name="description" content="Calcule el costo por kilómetro de una llanta nueva y de una reencauchada, y vea cuánto dinero, petróleo y desecho se ahorra.">
+<meta property="og:title" content="¿Cuánto ahorra al reencauchar?">
+<meta property="og:description" content="Calcule su costo por kilómetro y vea lo que le ahorra a su bolsillo y al planeta.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CR">
+<meta property="og:image" content="https://ynatur1.github.io/tire-depot/img/planta-corte.webp">
+<meta property="og:url" content="https://ynatur1.github.io/tire-depot/reencauchar.html">
+<link rel="canonical" href="https://ynatur1.github.io/tire-depot/reencauchar.html">
+<meta name="theme-color" content="#DE9800">
+<link rel="icon" href="img/logo-tiredepot.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,900&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="hd"><div class="in">
+  <a href="./#inicio" aria-label="Tire Depot, inicio"><img class="logo" src="img/logo-tiredepot.webp" alt="Reencauchadora Tire Depot" width="87" height="60"></a>
+  <nav class="nav" id="nav" aria-label="Principal"><a href="reencauchar.html" aria-current="page">Ahorro</a><a href="./#servicios">Servicios</a><a href="./#proceso">Proceso</a><a href="./#recorrido">Recorrido 360</a><a href="./#bandas">Bandas</a><a href="./#nosotros">Nosotros</a><a href="./#contacto">Contacto</a></nav>
+  <a class="btn gold" href="./#contacto">Cotizar</a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+</div></header>
+
+<main>
+<section class="sv" id="calculadora"><div class="in">
+  <h1>¿Cuánto le cuesta cada kilómetro?</h1>
+  <p class="lead">El precio de la llanta dice poco. Lo que cuenta es cuánto paga por cada kilómetro que rueda. Al reencauchar, usted paga la banda nueva y vuelve a usar una carcasa que ya compró.</p>
+  <div class="calc">
+    <form class="ci" id="cf" novalidate>
+      <div class="full"><h2>Ponga sus números</h2><p style="margin-top:6px">Los montos que ve son un ejemplo, no precios de Tire Depot. Cámbielos por los suyos.</p></div>
+      <fieldset><legend>Llanta nueva</legend>
+        <div><label for="np">Precio (₡)</label><input class="fld" id="np" inputmode="numeric" autocomplete="off" value="250.000"></div>
+        <div><label for="nk">Kilómetros que dura</label><input class="fld" id="nk" inputmode="numeric" autocomplete="off" value="80.000"></div></fieldset>
+      <fieldset><legend>Llanta reencauchada</legend>
+        <div><label for="rp">Precio (₡)</label><input class="fld" id="rp" inputmode="numeric" autocomplete="off" value="150.000"></div>
+        <div><label for="rk">Kilómetros que dura</label><input class="fld" id="rk" inputmode="numeric" autocomplete="off" value="80.000"></div></fieldset>
+      <div class="full"><label for="q">¿Cuántas llantas va a cambiar?</label><input class="fld" id="q" inputmode="numeric" autocomplete="off" value="10"></div>
+    </form>
+    <div class="co2">
+      <div><h3>Costo por kilómetro de cada llanta</h3>
+        <div class="bar"><span>Nueva</span><i id="bn"></i><b id="cn"></b></div>
+        <div class="bar re"><span>Reencauchada</span><i id="br"></i><b id="cr"></b></div></div>
+      <div class="big" role="status"><span id="bl"></span><b id="bt"></b><p id="bp"></p></div>
+      <a class="btn gold" id="cw" target="_blank" rel="noopener" href="https://wa.me/50660572989"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Pedir mi precio real</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div class="two">
+    <div><h2>La carcasa ya la pagó</h2>
+      <p class="lead">Al comprar una llanta nueva se pagan la carcasa y la banda. La banda se gasta primero. Si la carcasa está sana, botarla es botar una parte de lo que usted pagó.</p>
+      <p class="lead">La asociación de reencauche de Estados Unidos (TRIB) calcula que una reencauchada cuesta entre 30 % y 50 % menos que una llanta nueva de primera calidad.</p></div>
+    <img src="img/planta-corte.webp" alt="Un técnico corta la banda nueva en la planta de Tire Depot" loading="lazy">
+  </div>
+  <ol class="life">
+    <li><b>Llanta nueva</b><p>Paga carcasa y banda. Es la vida más cara.</p></li>
+    <li><b>Primer reencauche</b><p>Paga solo la banda y el trabajo, y vuelve a rodar.</p></li>
+    <li><b>Otro reencauche</b><p>Si la carcasa pasa la inspección, el ahorro se repite.</p></li>
+    <li><b>Reciclaje</b><p>Cuando la carcasa ya no da más, va a un centro de recolección.</p></li>
+  </ol>
+  <p class="src">Ahorro de 30 % a 50 %: <a href="https://www.worktruckonline.com/articles/9-retread-tire-faqs" target="_blank" rel="noopener">TRIB, en Work Truck</a>. El precio, la duración y la cantidad de reencauches dependen de la llanta, la ruta, la carga y el estado de la carcasa.</p>
+</div></section>
+
+<section class="sec eco dark" id="ambiente"><div class="in">
+  <div class="head"><h2>Y el planeta también ahorra</h2><p class="lead">Cuando se gasta la banda, la carcasa muchas veces todavía sirve. Reencaucharla aprovecha lo que ya se fabricó y retrasa el momento en que esa llanta se vuelve un desecho.</p></div>
+  <div class="eg">
+    <div><h3>Petróleo para una llanta de camión mediana</h3>
+      <div class="bar"><span>Fabricarla nueva</span><i style="width:100%"></i><b>83 litros</b></div>
+      <div class="bar re"><span>Reencaucharla</span><i style="width:32%"></i><b>26 litros</b></div></div>
+    <div class="co"><b>30 %</b><p>menos emisiones de CO₂ al reencauchar que al fabricar una llanta nueva, según un estudio con llantas comerciales de 17,5 pulgadas.</p></div>
+  </div>
+  <p class="cr"><b>671.859 llantas de desecho</b> gestionó FundeLlantas en Costa Rica durante 2025. Cada carcasa que se reencaucha tarda más en sumarse a esa cuenta.</p>
+  <h3 class="eh">Lo que puede hacer usted</h3>
+  <ul class="do">
+    <li><b>Revise la presión.</b> Rodar con poco aire daña la carcasa, y sin una carcasa sana no hay reencauche.</li>
+    <li><b>Cámbiela a tiempo.</b> Lleve la llanta a revisión antes de que el desgaste llegue a la carcasa.</li>
+    <li><b>No la bote ni la queme.</b> Una llanta abandonada junta agua y puede criar los mosquitos del dengue. Si ya no se puede reencauchar, llévela a un <a href="https://fundellantas.org/centros-de-recoleccion/" target="_blank" rel="noopener">centro de recolección</a>.</li>
+  </ul>
+  <p class="esrc">Cifras aproximadas. Llantas gestionadas: <a href="https://fundellantas.org/" target="_blank" rel="noopener">FundeLlantas</a>. Petróleo: <a href="https://calrecycle.ca.gov/tires/products/types/retreads/" target="_blank" rel="noopener">CalRecycle, California</a> (22 y 7 galones). CO₂: <a href="https://www.truckinginfo.com/148740/retreads-are-greener-than-new-tires" target="_blank" rel="noopener">estudio de Best Foot Forward para el Centre for Remanufacturing and Reuse</a>.</p>
+</div></section>
+
+<section class="sec ct end"><div class="in">
+  <div><h2>¿Sus llantas todavía sirven?</h2><p class="lead" style="margin:14px 0 0">Las revisamos y le decimos cuáles se pueden reencauchar.</p></div>
+  <div class="acts" style="margin:0"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/50660572989" data-msg="Hola, quisiera que revisen mis llantas para saber si se pueden reencauchar."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Pedir una revisión</a><a class="btn line" href="./#bandas">Ver bandas</a></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="in">
+  <div class="top"><div class="lg"><img src="img/logo-tiredepot.webp" alt="Tire Depot"><img src="img/logo-fanast.webp" alt="Grupo Fanast"></div>
+  <nav aria-label="Pie"><a href="reencauchar.html">Ahorro</a><a href="./#servicios">Servicios</a><a href="./#recorrido">Recorrido 360</a><a href="./#bandas">Bandas</a><a href="./#contacto">Contacto</a></nav></div>
+  <div class="bot"><span>© <span id="yr">2026</span> Reencauchadora Tire Depot, Grupo Fanast. San Sebastián, San José, Costa Rica</span><span>+506 6057-2989 · ventas@fanast.com</span></div>
+</div></footer>
+
+<a class="fab wa" href="https://wa.me/50660572989" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-msg="Hola, quisiera información de Tire Depot."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+{
+const CONFIG={whatsapp:'50660572989'};
+const LITROS=57; /* litros de petróleo menos por llanta de camión mediana: 22 - 7 galones (CalRecycle) */
+const $=i=>document.getElementById(i),wa=m=>'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(m);
+document.querySelectorAll('.wa').forEach(a=>a.href=wa(a.dataset.msg));
+$('yr').textContent=new Date().getFullYear();
+
+const ids=['np','nk','rp','rk','q'],num=i=>+$(i).value.replace(/\D/g,'');
+const f=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'.'),km=n=>'₡'+n.toFixed(2).replace('.',',');
+function calc(){
+  const [np,nk,rp,rk,q]=ids.map(num);
+  if(!(np&&nk&&rp&&rk&&q)){for(const i of['cn','cr'])$(i).textContent='';$('bn').style.width=$('br').style.width='0';$('bl').textContent='';$('bt').textContent='Faltan datos';$('bp').textContent='Complete todas las casillas para ver el cálculo.';$('cw').href=wa('Hola, quisiera saber cuánto cuesta reencauchar mis llantas.');return}
+  const a=np/nk,b=rp/rk,m=Math.max(a,b),s=(a-b)*nk*q,p=Math.round((1-b/a)*100),t=q===1?'1 llanta':f(q)+' llantas';
+  $('cn').textContent=km(a);$('cr').textContent=km(b);$('bn').style.width=a/m*100+'%';$('br').style.width=b/m*100+'%';
+  if(s>0){
+    $('bl').textContent='Con estos números ahorra';$('bt').textContent='₡'+f(s);
+    $('bp').textContent=`${p} % menos por kilómetro en ${t}, para recorrer la misma distancia. Si son de camión mediano, son también unos ${f(LITROS*q)} litros de petróleo menos.`;
+  }else{
+    $('bl').textContent='Con estos números';$('bt').textContent='No hay ahorro';
+    $('bp').textContent='Revise los datos o consúltenos: el precio y la duración cambian según la llanta, la banda y la ruta.';
+  }
+  $('cw').href=wa(`Hola, quisiera el precio real para reencauchar ${t}. Hoy pago ₡${f(np)} por cada llanta nueva y me dura unos ${f(nk)} km.`);
+}
+ids.forEach(i=>{$(i).addEventListener('input',calc);$(i).addEventListener('blur',()=>{const n=num(i);$(i).value=n?f(n):'';calc()})});
+$('cf').addEventListener('submit',e=>e.preventDefault());
+calc();
+
+const menu=o=>{document.body.classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o)};
+$('burger').addEventListener('click',()=>menu(!document.body.classList.contains('open')));
+$('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+}
+</script>
+</body>
+</html>
