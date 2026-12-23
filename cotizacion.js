@@ -1,4 +1,4 @@
-/* Formulario de flotas: cuatro pasos, fotos y envío.
+/* Formulario de flotas: tres pasos, fotos y envío.
    Con CONFIG.registro envía todo al registro de Tire Depot; sin él, abre WhatsApp con el resumen. */
 function cotizacion({cfg,equipos,bandas}){
   const $=i=>document.getElementById(i),form=$('qform'),pasos=[...form.querySelectorAll('.qp')],MAX=8;
@@ -131,8 +131,7 @@ function cotizacion({cfg,equipos,bandas}){
       `Flota: ${d.tipoFlota}. Transporte: ${d.tipoTransporte}`,
       `Vehículos: ${d.totalVehiculos}${d.totalLlantas?`, llantas: ${d.totalLlantas}`:''}`,
       ...d.vehiculos.map(v=>`- ${v.cantidad} ${v.equipo}, ${v.medida}${v.llantas?`, ${v.llantas} llantas c/u`:''}`),
-      `Reencauche hoy: ${d.reencaucha}`,`Plazo: ${d.plazo}`,d.llantasMes&&`Llantas que cambian al mes: ${d.llantasMes}`,d.kmMes&&`Km al mes por vehículo: ${d.kmMes}`,d.marca&&`Marca actual: ${d.marca}`,
-      `Servicio: ${d.servicio}`,d.bandas.length&&`Bandas: ${d.bandas.join(', ')}`,d.comentarios].filter(Boolean).join('\n');
+      d.bandas.length&&`Bandas: ${d.bandas.join(', ')}`,d.comentarios].filter(Boolean).join('\n');
   }
   function listo(d,porWa){
     form.hidden=true;$('qdone').hidden=false;

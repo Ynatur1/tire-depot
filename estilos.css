@@ -224,7 +224,7 @@ footer .bot{padding-top:20px;font-size:14px;color:#CFCBC4;display:flex;flex-wrap
 /* formulario de flotas */
 .ct .cg{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:start}
 .q{scroll-margin-top:calc(var(--hd) + 16px)}
-.qs{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qs{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .qs li{border-top:6px solid var(--line);padding-top:8px;font-weight:700;font-size:14px;line-height:1.3;color:var(--steel)}
 .qs .ya{border-color:var(--ink)}.qs [aria-current]{border-color:var(--gold);color:var(--ink);font-weight:800}
 .qp{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
