@@ -167,10 +167,9 @@
       </fieldset>
 
       <fieldset class="full qp" data-step="2" hidden><legend tabindex="-1">Su flota</legend>
-        <div><label class="l" for="cFlo">Tipo de flota</label><select class="fld" id="cFlo" name="tipoFlota" required><option value="">Elija una</option><option>Propia, para mi empresa</option><option>Transportista para terceros</option><option>Alquiler de vehículos o maquinaria</option><option>Cooperativa o asociación</option><option>Institución pública</option><option>Otra</option></select></div>
-        <div><label class="l" for="cTra">Tipo de transporte</label><select class="fld" id="cTra" name="tipoTransporte" required><option value="">Elija uno</option><option>Carga general</option><option>Contenedores</option><option>Carga refrigerada</option><option>Distribución y reparto</option><option>Combustible o granel</option><option>Construcción y materiales</option><option>Autobús de ruta</option><option>Turismo, estudiantes o personal</option><option>Agrícola</option><option>Bodega e industria</option><option>Recolección de desechos</option><option>Otro</option></select></div>
-        <div class="full"><p class="l2">Vehículos y medidas de llanta</p><p class="hint">Una línea por cada tipo de vehículo o medida.</p><div id="cRows"></div>
-        <button class="btn line" type="button" id="cAdd">Agregar otro vehículo o medida</button><p class="tot" id="cTot" role="status"></p></div>
+        <div class="full"><label class="l" for="cFlo">Tipo de flota</label><select class="fld" id="cFlo" name="tipoFlota" required><option value="">Elija una</option><option>Autobusera</option><option>Naviera o contenedores</option><option>Transporte de carga</option><option>Flota de reparto</option><option>Turismo y transporte de personal</option><option>Construcción y materiales</option><option>Agrícola</option><option>Combustible o granel</option><option>Recolección de desechos</option><option>Alquiler de vehículos o maquinaria</option><option>Bodega, industria o puerto</option><option>Institución pública</option><option>Otra</option></select></div>
+        <div class="full"><p class="l2">Vehículos y medidas de llanta</p><p class="hint">Una línea por cada tipo de transporte o medida.</p><div id="cRows"></div>
+        <button class="btn line" type="button" id="cAdd">Agregar otro transporte o medida</button><p class="tot" id="cTot" role="status"></p></div>
         <div class="full" id="cFotoB"><label class="l" for="cFoto">Fotos de los vehículos y las llantas</label><p class="hint">Hasta 8. Ayudan mucho la medida en el costado de la llanta, la banda gastada y el vehículo completo.</p><input id="cFoto" type="file" accept="image/*" multiple><div class="fts" id="cFts"></div><p class="hint" id="cFotoS" role="status"></p></div>
         <div class="full"><p class="l2">Bandas elegidas</p><div class="picks" id="picks"></div></div>
         <label class="full ok"><input type="checkbox" id="cOk" name="acepta" required><span>Autorizo a Tire Depot, de Grupo Fanast, a guardar estos datos y fotos para preparar la propuesta y contactarme.</span></label>
@@ -203,7 +202,7 @@
 <a class="fab wa" href="https://wa.me/50660572989" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-msg="Hola, quisiera información de Tire Depot."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
 <dialog id="dlg" aria-labelledby="dT"></dialog>
 
-<script src="cotizacion.js?v=4"></script>
+<script src="cotizacion.js?v=5"></script>
 <script>
 /* ===== CONFIG: edite estos valores ===== */
 const CONFIG={whatsapp:'50660572989',whatsappCotiza:'50670372521',email:'ventas@fanast.com',tour:'https://www.360.cr/tiredepot/',
@@ -378,7 +377,7 @@ $('dlg').addEventListener('click',e=>{
 /* cotización: el formulario está en cotizacion.js */
 function picks(){$('picks').innerHTML=pick.length?pick.map(c=>`<button type="button" data-c="${c}" aria-label="Quitar ${c}">${c} ×</button>`).join(''):'<p>Ninguna. Agréguelas desde el <a href="#bandas">catálogo de bandas</a> o déjelo así y le recomendamos una.</p>'}
 $('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggle(b.dataset.c)});
-cotizacion({cfg:CONFIG,equipos:VEH.map(v=>v[1]),bandas:()=>pick});
+cotizacion({cfg:CONFIG,bandas:()=>pick});
 
 /* motivo de la consulta: el botón que trajo al cliente viaja con la solicitud en "comentarios", un campo oculto */
 function anotar(t){if(t)$('cMsg').value=t}

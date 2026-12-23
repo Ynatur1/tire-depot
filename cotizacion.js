@@ -1,6 +1,6 @@
 /* Formulario de flotas: tres pasos, fotos y envío.
    Con CONFIG.registro envía todo al registro de Tire Depot; sin él, abre WhatsApp con el resumen. */
-function cotizacion({cfg,equipos,bandas}){
+function cotizacion({cfg,bandas}){
   const $=i=>document.getElementById(i),form=$('qform'),pasos=[...form.querySelectorAll('.qp')],MAX=8;
   const wa=m=>'https://wa.me/'+cfg.whatsappCotiza+'?text='+encodeURIComponent(m);
   const num=v=>parseInt(String(v).replace(/\D/g,''),10)||0;
@@ -10,15 +10,16 @@ function cotizacion({cfg,equipos,bandas}){
   let id=nuevoId();
 
   /* líneas de vehículos */
+  const TIPOS=['Camión liviano','Camión pesado','Cabezal','Carreta','Furgón','Plataforma','Cisterna','Volqueta','Autobús','Buseta o microbús','Maquinaria de construcción','Tractor o equipo agrícola','Montacargas','Equipo industrial o portuario','Otro'];
+  const DEL_CATALOGO={'Camión':'Camión pesado','Construcción':'Maquinaria de construcción','Bus':'Autobús','Agrícola':'Tractor o equipo agrícola','Montacarga':'Montacargas','Industrial':'Equipo industrial o portuario'};
   let n=0;
-  function fila(eq){
+  function fila(){
     const k=++n,d=document.createElement('div');d.className='vr';
-    d.innerHTML=`<div><label class="l" for="vE${k}">Vehículo</label><select class="fld" id="vE${k}" data-f="equipo">${[...equipos,'Remolque','Otro'].map(x=>`<option>${esc(x)}</option>`).join('')}</select></div>
+    d.innerHTML=`<div><label class="l" for="vE${k}">Tipo de transporte</label><select class="fld" id="vE${k}" data-f="equipo"><option value="">Elija uno</option>${TIPOS.map(x=>`<option>${esc(x)}</option>`).join('')}</select></div>
     <div><label class="l" for="vC${k}">¿Cuántos?</label><input class="fld" id="vC${k}" data-f="cantidad" inputmode="numeric" maxlength="5"></div>
     <div><label class="l" for="vM${k}">Medida de llanta</label><input class="fld" id="vM${k}" data-f="medida" maxlength="40" placeholder="Ej.: 295/80 R22.5" autocomplete="off"></div>
     <div><label class="l" for="vL${k}">Llantas c/u</label><input class="fld" id="vL${k}" data-f="llantas" inputmode="numeric" maxlength="3" placeholder="Ej.: 10"></div>
     <button type="button" class="vx" aria-label="Quitar esta línea">×</button>`;
-    if(eq)d.querySelector('select').value=eq;
     $('cRows').append(d);filas();return d;
   }
   const lineas=()=>[...$('cRows').children].map(r=>{const o={};r.querySelectorAll('[data-f]').forEach(i=>o[i.dataset.f]=i.value.trim());o.cantidad=num(o.cantidad);o.llantas=num(o.llantas);return o});
@@ -32,7 +33,7 @@ function cotizacion({cfg,equipos,bandas}){
   $('cAdd').addEventListener('click',()=>fila().querySelector('select').focus());
   $('cRows').addEventListener('click',e=>{const b=e.target.closest('.vx');if(b){b.parentNode.remove();filas();$('cAdd').focus()}});
   $('cRows').addEventListener('input',filas);
-  document.addEventListener('td-equipo',e=>{const r=$('cRows').children;if(r.length===1&&!lineas()[0].cantidad&&!lineas()[0].medida)r[0].querySelector('select').value=e.detail});
+  document.addEventListener('td-equipo',e=>{const r=$('cRows').children;if(r.length===1&&!lineas()[0].cantidad&&!lineas()[0].medida)r[0].querySelector('select').value=DEL_CATALOGO[e.detail]||''});
 
   /* ubicación */
   const BUSCAR='https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=es'; /* convierte el punto en dirección; vacío = solo guarda el punto */
@@ -91,9 +92,8 @@ function cotizacion({cfg,equipos,bandas}){
   function falla(el,msg){$('err').textContent=msg;$('err').hidden=false;el.setAttribute('aria-invalid','true');el.focus();return false}
   function revisar(p){
     limpiar();
-    for(const el of pasos[p].querySelectorAll('[required]')){
-      if(el.type==='checkbox'?!el.checked:!el.value.trim())return falla(el,el.type==='checkbox'?'Marque la autorización para poder enviar sus datos.':'Falta: '+form.querySelector(`label[for="${el.id}"]`).textContent.replace(/[¿?]/g,'')+'.');
-    }
+    for(const el of pasos[p].querySelectorAll('[required]:not([type=checkbox])'))
+      if(!el.value.trim())return falla(el,'Falta: '+form.querySelector(`label[for="${el.id}"]`).textContent.replace(/[¿?]/g,'')+'.');
     if(p===0){
       const d=$('cId').value.replace(/\D/g,''),t=$('cIdT').value,ok={'Jurídica':/^\d{10}$/,'Física':/^\d{9}$/,'DIMEX':/^\d{11,12}$/}[t];
       if(!ok.test(d))return falla($('cId'),{'Jurídica':'La cédula jurídica tiene 10 dígitos.','Física':'La cédula física tiene 9 dígitos, con los ceros.','DIMEX':'El DIMEX tiene 11 o 12 dígitos.'}[t]);
@@ -101,10 +101,12 @@ function cotizacion({cfg,equipos,bandas}){
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('cMail').value.trim()))return falla($('cMail'),'Revise el correo.');
     }
     if(p===2)for(const r of $('cRows').children){
-      const c=r.querySelector('[data-f=cantidad]'),m=r.querySelector('[data-f=medida]');
+      const e=r.querySelector('[data-f=equipo]'),c=r.querySelector('[data-f=cantidad]'),m=r.querySelector('[data-f=medida]');
+      if(!e.value)return falla(e,'Elija el tipo de transporte.');
       if(!num(c.value))return falla(c,'Indique cuántos vehículos son.');
       if(!m.value.trim())return falla(m,'Indique la medida de la llanta. Está en el costado; si no la sabe, escriba "no sé".');
     }
+    if(p===2&&!$('cOk').checked)return falla($('cOk'),'Marque la autorización para poder enviar sus datos.');
     return true;
   }
   function limpiar(){$('err').hidden=true;form.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'))}
@@ -121,14 +123,14 @@ function cotizacion({cfg,equipos,bandas}){
   /* datos y envío */
   function datos(){
     const d={};for(const el of form.elements)if(el.name&&el.type!=='checkbox')d[el.name]=el.value.trim();
-    const t=totales();
-    return{...d,id,cedula:d.cedula.replace(/\D/g,''),ubicacion:geo,vehiculos:lineas(),totalVehiculos:t.v,totalLlantas:t.ll,bandas:bandas(),acepta:$('cOk').checked};
+    const t=totales(),v=lineas();
+    return{...d,id,tipoTransporte:[...new Set(v.map(x=>x.equipo))].join(', '),cedula:d.cedula.replace(/\D/g,''),ubicacion:geo,vehiculos:v,totalVehiculos:t.v,totalLlantas:t.ll,bandas:bandas(),acepta:$('cOk').checked};
   }
   function resumen(d){
     return[`Hola, soy ${d.contacto}${d.puesto?' ('+d.puesto+')':''} de ${d.empresa}. Quisiera una propuesta para mi flota.`,
       `Cédula ${d.tipoCedula.toLowerCase()}: ${d.cedula}`,`Teléfono: ${d.telefono}`,`Correo: ${d.correo}`,
       `Ubicación: ${d.canton}, ${d.provincia}. ${d.direccion}`,d.ubicacion&&`Mapa: https://maps.google.com/?q=${d.ubicacion}`,d.rutas&&`Rutas: ${d.rutas}`,
-      `Flota: ${d.tipoFlota}. Transporte: ${d.tipoTransporte}`,
+      `Tipo de flota: ${d.tipoFlota}`,
       `Vehículos: ${d.totalVehiculos}${d.totalLlantas?`, llantas: ${d.totalLlantas}`:''}`,
       ...d.vehiculos.map(v=>`- ${v.cantidad} ${v.equipo}, ${v.medida}${v.llantas?`, ${v.llantas} llantas c/u`:''}`),
       d.bandas.length&&`Bandas: ${d.bandas.join(', ')}`,d.comentarios].filter(Boolean).join('\n');
