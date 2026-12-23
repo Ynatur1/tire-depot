@@ -313,5 +313,6 @@ footer .bot{padding-top:20px;font-size:14px;color:#CFCBC4;display:flex;flex-wrap
 @media(max-width:860px){.c4,.c4f{grid-template-columns:minmax(0,1fr)}.t4{max-width:340px}}
 
 /* clientes: logos oficiales sin modificar, con permiso confirmado por Tire Depot */
-.cli{margin-top:clamp(40px,5vw,72px);padding:clamp(22px,3vw,36px) clamp(22px,3vw,40px);background:var(--fog);border-radius:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 48px}
-.cli ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:24px clamp(32px,5vw,72px)}.cli img{display:block}
+.cli{margin-top:clamp(40px,5vw,72px);padding:clamp(24px,3vw,36px) clamp(22px,3vw,40px);background:var(--fog);border-radius:24px}
+.cli ul{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 36px}.cli b{font-weight:900;font-size:clamp(22px,2vw,28px);line-height:1.1;white-space:nowrap}.cli img{display:block}
+@media(max-width:1000px){.cli ul{justify-content:flex-start}}
