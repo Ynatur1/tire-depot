@@ -65,7 +65,7 @@
         <div class="bar re"><span>Reencauche</span><i id="br"></i><b id="cr"></b></div>
         <p class="mil" id="mil"></p></div>
       <div class="big" role="status"><span id="bl"></span><b id="bt"></b><p id="bp"></p></div>
-      <a class="btn gold" id="cw" target="_blank" rel="noopener" href="https://wa.me/50660572989"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Pedir mi precio</a>
+      <a class="btn gold" id="cw" href="./#contacto" data-nota="">Pedir mi precio</a>
     </div>
   </div>
 </div></section>
@@ -106,7 +106,7 @@
 
 <section class="sec ct end"><div class="in">
   <div><h2>¿Sus llantas todavía sirven?</h2><p class="lead" style="margin:14px 0 0">Las recogemos en todo el país, revisamos cuáles se pueden reencauchar y se las llevamos listas. Tiempo de entrega: 3 días.</p></div>
-  <div class="acts" style="margin:0"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/50660572989" data-msg="Hola, quisiera coordinar la recolección de mis llantas para ver cuáles se pueden reencauchar."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Coordinar la recolección</a><a class="btn line" href="./#bandas">Ver bandas</a></div>
+  <div class="acts" style="margin:0"><a class="btn" href="./#contacto" data-nota="Quiero coordinar la recolección de mis llantas.">Coordinar la recolección</a><a class="btn line" href="./#bandas">Ver bandas</a></div>
 </div></section>
 </main>
 
@@ -130,10 +130,11 @@ $('yr').textContent=new Date().getFullYear();
 
 const ids=['np','nk','rp','rk','q'],num=i=>+$(i).value.replace(/\D/g,'');
 const f=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'.'),km=n=>'₡'+n.toFixed(2).replace('.',',');
+const PRECIO='Quiero saber cuánto cuesta reencauchar mis llantas.';let tocado=false; /* los montos de ejemplo no se envían como datos del cliente */
 function calc(){
   const [np,nk,rp,rk,q]=ids.map(num);
   $('lose').innerHTML=np?`En una llanta de ₡${f(np)}, son <b>₡${f(np*CARCASA)}</b> que se van a la basura.`:'';
-  if(!(np&&nk&&rp&&rk&&q)){for(const i of['cn','cr'])$(i).textContent='';$('bn').style.width=$('br').style.width='0';$('mil').textContent='';$('bl').textContent='';$('bt').textContent='Faltan datos';$('bp').textContent='Complete todas las casillas para ver el cálculo.';$('cw').href=wa('Hola, quisiera saber cuánto cuesta reencauchar mis llantas.');return}
+  if(!(np&&nk&&rp&&rk&&q)){for(const i of['cn','cr'])$(i).textContent='';$('bn').style.width=$('br').style.width='0';$('mil').textContent='';$('bl').textContent='';$('bt').textContent='Faltan datos';$('bp').textContent='Complete todas las casillas para ver el cálculo.';$('cw').dataset.nota=PRECIO;return}
   const a=np/nk,b=rp/rk,m=Math.max(a,b),d=rk*q,s=(a-b)*d,need=d/nk,lt=Math.round((need*PET.nueva-q*PET.re)/10)*10,p=Math.round((1-b/a)*100),t=q===1?'1 llanta':f(q)+' llantas';
   $('cn').textContent=km(a);$('cr').textContent=km(b);
   $('mil').innerHTML=`Con ₡1.000 recorre <b>${f(1000/a)} km</b> en la económica y <b>${f(1000/b)} km</b> en el reencauche.`;
@@ -145,10 +146,12 @@ function calc(){
     $('bl').textContent='Con estos números';$('bt').textContent='No hay ahorro';
     $('bp').textContent='Revise los datos o consúltenos: el precio y el rendimiento cambian según la llanta, la banda y la ruta.';
   }
-  $('cw').href=wa(`Hola, quisiera el precio para reencauchar ${t}. Mis llantas actuales me rinden unos ${f(nk)} km cada una.`);
+  $('cw').dataset.nota=tocado?`Quiero el precio para reencauchar ${t}. En la calculadora puse que mis llantas actuales cuestan ₡${f(np)} y rinden ${f(nk)} km cada una.`:PRECIO;
 }
-ids.forEach(i=>{$(i).addEventListener('input',calc);$(i).addEventListener('blur',()=>{const n=num(i);$(i).value=n?f(n):'';calc()})});
+ids.forEach(i=>{$(i).addEventListener('input',()=>{tocado=true;calc()});$(i).addEventListener('blur',()=>{const n=num(i);$(i).value=n?f(n):'';calc()})});
 $('cf').addEventListener('submit',e=>e.preventDefault());
+/* el formulario de cotización está en el inicio y recibe el motivo */
+document.querySelectorAll('[data-nota]').forEach(a=>a.addEventListener('click',()=>{try{sessionStorage.setItem('td-nota',a.dataset.nota)}catch(e){}}));
 calc();
 
 /* carretera: las dos llantas salen juntas y cada una llega hasta donde rinde */

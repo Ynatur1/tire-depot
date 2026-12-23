@@ -63,7 +63,7 @@
     <div class="d3"><b>3</b><span>días de entrega</span></div>
     <div><h2>Recogemos en todo el país y se las llevamos listas</h2>
       <p class="lead">Usted sigue trabajando. Nosotros nos encargamos de recolectarlas, reencaucharlas en nuestra planta y entregárselas.</p>
-      <a class="btn wa" target="_blank" rel="noopener" href="#contacto" data-msg="Hola, quisiera coordinar la recolección de mis llantas para reencauche.">Coordinar una recolección</a></div>
+      <a class="btn" href="#contacto" data-nota="Quiero coordinar la recolección de mis llantas.">Coordinar una recolección</a></div>
   </div>
   <ol class="go3">
     <li><h3>Recolectamos</h3><p>Coordinamos con usted y pasamos por las llantas, en cualquier parte del país.</p></li>
@@ -388,6 +388,12 @@ $('dlg').addEventListener('click',e=>{
 function picks(){$('picks').innerHTML=pick.length?pick.map(c=>`<button type="button" data-c="${c}" aria-label="Quitar ${c}">${c} ×</button>`).join(''):'<p>Ninguna. Agréguelas desde el <a href="#bandas">catálogo de bandas</a> o déjelo así y le recomendamos una.</p>'}
 $('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggle(b.dataset.c)});
 cotizacion({cfg:CONFIG,equipos:VEH.map(v=>v[1]),bandas:()=>pick});
+
+/* motivo de la consulta: el botón que trajo al cliente lo deja escrito en Comentarios, sin borrar lo que ya escribió */
+let nota='';
+function anotar(t){const c=$('cMsg');if(t&&(!c.value.trim()||c.value===nota))c.value=nota=t}
+document.querySelectorAll('[data-nota]').forEach(a=>a.addEventListener('click',()=>anotar(a.dataset.nota)));
+try{anotar(sessionStorage.getItem('td-nota'));sessionStorage.removeItem('td-nota')}catch(e){}
 
 const menu=o=>{document.body.classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o)};
 $('burger').addEventListener('click',()=>menu(!document.body.classList.contains('open')));
