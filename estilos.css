@@ -145,6 +145,8 @@ textarea.fld{min-height:104px;resize:vertical}
 .way{display:block;text-decoration:none;padding:20px 0;border-bottom:2px solid var(--ink)}
 .way small{display:block;font-size:15px;font-weight:600}
 .way b{font-size:clamp(20px,2.3vw,28px);font-weight:900;overflow-wrap:anywhere}
+a.way[href^="mailto"] b{font-size:clamp(17px,1.7vw,24px)}
+@media(max-width:620px){a.way[href^="mailto"] b{font-size:20px}}
 footer{padding-block:44px 32px}
 footer .top{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between;padding-bottom:26px;border-bottom:1px solid #3b3630}
 footer .lg{display:flex;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:12px 18px}
