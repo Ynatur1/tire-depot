@@ -1,7 +1,8 @@
 /* Formulario de flotas: cuatro pasos, fotos y envío.
    Con CONFIG.registro envía todo al registro de Tire Depot; sin él, abre WhatsApp con el resumen. */
-function cotizacion({cfg,equipos,bandas,wa}){
+function cotizacion({cfg,equipos,bandas}){
   const $=i=>document.getElementById(i),form=$('qform'),pasos=[...form.querySelectorAll('.qp')],MAX=8;
+  const wa=m=>'https://wa.me/'+cfg.whatsappCotiza+'?text='+encodeURIComponent(m);
   const num=v=>parseInt(String(v).replace(/\D/g,''),10)||0;
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   let paso=0,fotos=[],geo='',enviando=false,cargando=0;
@@ -136,9 +137,9 @@ function cotizacion({cfg,equipos,bandas,wa}){
   function listo(d,porWa){
     form.hidden=true;$('qdone').hidden=false;
     $('qdT').textContent=porWa?'Falta un paso: envíe el mensaje':'Recibimos los datos de su flota';
-    $('qdP').textContent=porWa?'Abrimos WhatsApp con el resumen de su flota. Presione enviar y adjunte ahí las fotos de sus vehículos y llantas.':`Gracias, ${d.contacto}. Un asesor de Tire Depot revisará la información de ${d.empresa} y le contactará.`;
-    $('qdW').textContent=porWa?'Abrir WhatsApp de nuevo':'Escribir por WhatsApp';
-    $('qdW').href=wa(porWa?resumen(d):`Hola, soy ${d.contacto} de ${d.empresa}. Acabo de enviar los datos de mi flota en la página.`);
+    $('qdP').textContent=porWa?'Abrimos WhatsApp con el resumen de su flota. Presione enviar y adjunte ahí las fotos de sus vehículos y llantas.':`Gracias, ${d.contacto}. Un asesor de Tire Depot revisará la información de ${d.empresa} y le contactará. Si gusta, envíe también el resumen por WhatsApp.`;
+    $('qdW').textContent=porWa?'Abrir WhatsApp de nuevo':'Enviar también por WhatsApp';
+    $('qdW').href=wa(resumen(d));
     $('qdone').scrollIntoView({block:'center'});$('qdT').focus({preventScroll:true});
   }
   form.addEventListener('submit',async e=>{
