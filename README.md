@@ -1,6 +1,6 @@
 # Reencauchadora Tire Depot
 
-Sitio web: https://ynatur1.github.io/tire-depot/
+Sitio web: https://tiredepotcr.com/
 
 Es un sitio estático: `index.html` (inicio), `reencauchar.html` (ahorro y ambiente), `cotizacion.js` (formulario de flotas), `estilos.css` y la carpeta `img/`. Los cambios en la rama `main` se publican solos con GitHub Pages.
 
