@@ -311,3 +311,7 @@ footer .bot{padding-top:20px;font-size:14px;color:#CFCBC4;display:flex;flex-wrap
 .c4f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px clamp(32px,6vw,96px);margin-top:clamp(32px,4vw,48px);font-size:clamp(17px,1.6vw,20px)}
 .c4f p{margin:0}.c4f b{font-weight:900}.c4n{margin:24px 0 0;font-size:15px;color:var(--steel)}
 @media(max-width:860px){.c4,.c4f{grid-template-columns:minmax(0,1fr)}.t4{max-width:340px}}
+
+/* clientes: solo nombres en texto, sin logos hasta tener permiso */
+.cli{margin-top:clamp(40px,5vw,72px);padding:clamp(22px,3vw,36px) clamp(22px,3vw,40px);background:var(--fog);border-radius:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 48px}
+.cli ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px clamp(32px,5vw,72px);font-weight:900;font-size:clamp(26px,3.2vw,42px);line-height:1.1}
