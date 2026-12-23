@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ynatur1.github.io/tire-depot/sitemap.xml
