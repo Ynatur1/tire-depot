@@ -16,9 +16,9 @@ function cotizacion({cfg,bandas}){
   function fila(){
     const k=++n,d=document.createElement('div');d.className='vr';
     d.innerHTML=`<div><label class="l" for="vE${k}">Tipo de transporte</label><select class="fld" id="vE${k}" data-f="equipo"><option value="">Elija uno</option>${TIPOS.map(x=>`<option>${esc(x)}</option>`).join('')}</select></div>
-    <div><label class="l" for="vC${k}">¿Cuántos?</label><input class="fld" id="vC${k}" data-f="cantidad" inputmode="numeric" maxlength="5"></div>
+    <div><label class="l" for="vC${k}">¿Cuántos vehículos?</label><input class="fld" id="vC${k}" data-f="cantidad" inputmode="numeric" maxlength="5" placeholder="Ej.: 12"></div>
     <div><label class="l" for="vM${k}">Medida de llanta</label><input class="fld" id="vM${k}" data-f="medida" maxlength="40" placeholder="Ej.: 295/80 R22.5" autocomplete="off"></div>
-    <div><label class="l" for="vL${k}">Llantas c/u</label><input class="fld" id="vL${k}" data-f="llantas" inputmode="numeric" maxlength="3" placeholder="Ej.: 10"></div>
+    <div><label class="l" for="vL${k}">Llantas a reencauchar por vehículo</label><input class="fld" id="vL${k}" data-f="llantas" inputmode="numeric" maxlength="3" placeholder="Ej.: 8" aria-describedby="vH${k}"><p class="hint" id="vH${k}">Cuántas llantas de cada vehículo quiere reencauchar.</p></div>
     <button type="button" class="vx" aria-label="Quitar esta línea">×</button>`;
     $('cRows').append(d);filas();return d;
   }
@@ -27,7 +27,7 @@ function cotizacion({cfg,bandas}){
   function filas(){
     const r=[...$('cRows').children];r.forEach(x=>x.querySelector('.vx').hidden=r.length<2);
     $('cAdd').hidden=r.length>=15;
-    const t=totales();$('cTot').textContent=t.v?`Total: ${t.v} ${t.v===1?'vehículo':'vehículos'}${t.ll?` y ${t.ll} llantas`:''}`:'';
+    const t=totales();$('cTot').textContent=t.v?`Total: ${t.v} ${t.v===1?'vehículo':'vehículos'}${t.ll?` y ${t.ll} ${t.ll===1?'llanta':'llantas'} a reencauchar`:''}`:'';
   }
   fila();
   $('cAdd').addEventListener('click',()=>fila().querySelector('select').focus());
@@ -132,8 +132,8 @@ function cotizacion({cfg,bandas}){
       `Cédula ${d.tipoCedula.toLowerCase()}: ${d.cedula}`,`Teléfono: ${d.telefono}`,`Correo: ${d.correo}`,
       `Ubicación: ${d.canton}, ${d.provincia}. ${d.direccion}`,d.ubicacion&&`Mapa: https://maps.google.com/?q=${d.ubicacion}`,d.rutas&&`Rutas: ${d.rutas}`,
       `Tipo de flota: ${d.tipoFlota}`,
-      `Vehículos: ${d.totalVehiculos}${d.totalLlantas?`, llantas: ${d.totalLlantas}`:''}`,
-      ...d.vehiculos.map(v=>`- ${v.cantidad} ${v.equipo}, ${v.medida}${v.llantas?`, ${v.llantas} llantas c/u`:''}`),
+      `Vehículos: ${d.totalVehiculos}${d.totalLlantas?`, llantas a reencauchar: ${d.totalLlantas}`:''}`,
+      ...d.vehiculos.map(v=>`- ${v.cantidad} ${v.equipo}, ${v.medida}${v.llantas?`, ${v.llantas} a reencauchar por vehículo`:''}`),
       d.comentarios].filter(Boolean).join('\n');
   }
   function listo(d,porWa){
