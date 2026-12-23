@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<!--
+  REENCAUCHADORA TIRE DEPOT · sitio web
+  CÓMO PERSONALIZARLO: busque "CONFIG" en el <script> del final.
+   1. whatsapp / email: contacto (hoy es el mismo de AD NAT Costa Rica).
+   2. tour: enlace del recorrido 360.
+   3. Lista B: diseños de banda. Para quitar uno que no se usa, borre su línea.
+   4. Imágenes: carpeta img/ (bandas en img/b/, con el nombre del diseño).
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reencauchadora Tire Depot</title>
+<meta name="description" content="Reencauchadora Tire Depot, de Grupo Fanast: reencauche para camión, bus, agrícola, montacarga e industrial en Costa Rica. Departamento técnico, inspección de flotas y servicio móvil.">
+<meta property="og:title" content="Reencauchadora Tire Depot">
+<meta property="og:description" content="Reencauche de llantas en Costa Rica. Conozca la planta en 360 y encuentre la banda para su operación.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CR">
+<meta property="og:image" content="https://ynatur1.github.io/tire-depot/img/planta-corte.webp">
+<meta property="og:url" content="https://ynatur1.github.io/tire-depot/">
+<link rel="canonical" href="https://ynatur1.github.io/tire-depot/">
+<meta name="theme-color" content="#DE9800">
+<link rel="icon" href="img/logo-tiredepot.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,900&display=swap">
+<style>
+:root{--gold:#DE9800;--deep:#B87C00;--ink:#151311;--rust:#875900;--fog:#F4F4F2;--line:#E2E1DD;--steel:#5B5853;
+  --f:"Montserrat","Segoe UI",Arial,sans-serif;--g:clamp(16px,4.5vw,56px);--hd:76px;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hd) + 8px);-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:900;text-transform:uppercase;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(32px,4.3vw,58px)}h2{font-size:clamp(28px,4vw,48px)}h3{font-size:18px;font-weight:800}
+p{margin:0 0 1em;max-width:64ch}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.dark :focus-visible{outline-color:var(--gold)}
+.in{max-width:1280px;margin:0 auto;padding-inline:var(--g)}
+.sec{padding-block:clamp(56px,8vw,108px)}
+.kick{display:block;font-weight:800;font-size:15px;margin-bottom:12px;color:var(--rust)}
+.dark .kick{color:var(--gold)}
+.lead{font-size:clamp(16px,1.5vw,19px);color:var(--steel)}
+.head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.head p{margin:0}
+.dark{background:var(--ink);color:#fff}.dark .lead,.dark p{color:#CFCBC4}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:2px solid transparent;background:var(--ink);color:#fff;font-weight:800;font-size:15px;text-decoration:none;text-align:center;transition:background .15s}
+.btn:hover{background:#3a342d}
+.btn.gold{background:var(--gold);color:var(--ink)}.btn.gold:hover{background:#F2AC12}
+.btn.line{background:none;border-color:currentColor;color:inherit}.btn.line:hover{background:rgba(0,0,0,.08)}
+.btn svg{width:20px;height:20px;flex:none}
+
+.hd{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.hd .in{display:flex;align-items:center;gap:20px;height:var(--hd)}
+.hd .logo{height:60px;width:auto}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{padding:11px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
+.nav a:hover{background:var(--fog)}
+.hd .btn{min-height:44px;padding:0 20px}
+.burger{display:none;width:44px;height:44px;border:0;background:none;padding:10px;margin-left:auto}
+.burger span{display:block;height:2px;background:var(--ink);margin:6px 0}
+
+.hero{background:var(--gold);position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:min(640px,78vh)}
+.hero .tx{padding-block:clamp(40px,6vw,84px);padding-right:clamp(0px,3vw,40px);position:relative;z-index:2}
+.hero .kick{color:var(--ink)}
+.hero p{font-size:clamp(17px,1.5vw,20px);margin:20px 0 0;font-weight:500}
+.hero .shot{position:absolute;inset:0 0 0 50%;background:url(img/planta-escareado.webp) 45% 40%/cover;clip-path:polygon(17% 0,100% 0,100% 100%,0 100%)}
+.hero .edge{position:absolute;inset:0 0 0 calc(50% - 18px);background:var(--ink);clip-path:polygon(17% 0,30% 0,13% 100%,0 100%)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stats .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats div div{padding:26px 20px 26px 0}
+.stats b{display:block;font-size:clamp(32px,3.6vw,48px);font-weight:900;line-height:1;color:var(--gold)}
+.stats span{font-size:15px;font-weight:600;color:#CFCBC4}
+
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.svc>div{border-top:4px solid var(--ink);padding-top:20px}
+.svc p{margin:8px 0 0;color:var(--steel)}
+.veh{background:var(--gold)}
+.veh .kick{color:var(--ink)}.veh .lead{color:var(--ink);font-weight:500}
+.vg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2.4vw,36px);align-items:end}
+.vg button{border:0;background:none;padding:0;text-align:left}
+.vg img{height:clamp(84px,10vw,136px);width:100%;object-fit:contain;object-position:left bottom}
+.vg b{display:block;margin-top:14px;padding-top:12px;border-top:3px solid var(--ink);font-weight:900;text-transform:uppercase;font-size:clamp(15px,1.5vw,19px)}
+.vg span{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+.tour{position:relative;display:block;width:100%;aspect-ratio:16/8;border-radius:24px;overflow:hidden;background:#000;color:#fff;text-decoration:none}
+.tour>img{width:100%;height:100%;object-fit:cover}
+.tour::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 60%)}
+.tour .go{position:absolute;z-index:2;left:clamp(16px,3vw,36px);bottom:clamp(16px,3vw,36px);right:16px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.tour .go span{font-weight:700}
+.tour iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.tl button{border:0;padding:0;background:none;color:#fff;text-align:left;font-weight:700;font-size:15px;line-height:1.35}
+.tl img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:10px;border:3px solid transparent}
+.tl button[aria-pressed=true] img{border-color:var(--gold)}
+.tnote{margin:18px 0 0;font-size:15px}
+
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.pr>img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;border-radius:24px;max-height:560px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px) 28px;align-content:space-between}
+.steps h3{display:flex;gap:10px;align-items:center;padding-bottom:12px;border-bottom:3px solid var(--gold);margin-bottom:12px}
+.steps p{margin:0;color:var(--steel);font-size:15.5px}
+
+.cat{background:var(--fog)}
+.mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.mk div{background:#fff;border-radius:20px;padding:22px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:22px;align-items:center}
+.mk img{max-height:92px;width:100%;object-fit:contain}
+.mk p{margin:4px 0 0;font-size:15px;color:var(--steel)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:none;font-weight:800;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.flt{display:grid;grid-template-columns:2fr 1.4fr 1fr auto;gap:12px;align-items:end;margin-bottom:14px}
+.flt label,.form label.l{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.fld{width:100%;min-height:50px;border-radius:12px;border:2px solid var(--line);background:#fff;padding:10px 14px}
+.fld:focus{border-color:var(--ink);outline:none}
+.cnt{font-weight:700;margin:0 0 14px}
+.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:14px}
+.bc{border:0;background:#fff;border-radius:18px;padding:16px 16px 18px;text-align:left;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .15s}
+.bc:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.bc img{height:150px;width:100%;object-fit:contain;margin-bottom:14px}
+.bc b{font-size:22px;font-weight:900;line-height:1.1}
+.bc span{font-size:14px;color:var(--steel);line-height:1.4;font-weight:500}
+.more{display:flex;justify-content:center;margin-top:24px}
+.src{font-size:14px;color:var(--steel);margin:22px 0 0;max-width:90ch}
+
+dialog{border:0;padding:0;border-radius:24px;width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(10,8,6,.72)}
+.dg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.dg .pic{background:var(--gold);display:grid;place-items:center;padding:28px}
+.dg .pic img{width:100%;max-width:280px;filter:drop-shadow(0 18px 18px rgba(60,35,0,.35))}
+.dg .bd{padding:clamp(20px,3vw,32px)}
+.dg h3{font-size:38px;font-weight:900}
+.dg .x{float:right;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:22px;line-height:1}
+.dg table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0 20px;font-variant-numeric:tabular-nums}
+.dg th{text-align:left;font-size:13px;padding:8px 6px 8px 0;border-bottom:2px solid var(--ink)}
+.dg td{padding:4px 6px 4px 0;border-bottom:1px solid var(--line)}
+.dg td:last-child,.dg th:last-child{text-align:right;padding-right:0}
+.add{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:#fff;font-weight:800;font-size:13px}
+.add[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+
+.grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.grp img{height:84px;width:auto;max-width:230px;object-fit:contain;object-position:left}
+.grp h3{margin:18px 0 6px}.grp p{margin:0;color:var(--steel)}
+.abt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(44px,6vw,76px)}
+.abt img.p{border-radius:24px;aspect-ratio:4/3;object-fit:cover;width:100%}
+
+.ct{background:var(--gold)}.ct .kick{color:var(--ink)}.ct .lead{color:var(--ink);font-weight:500}
+.cg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:#fff;border-radius:24px;padding:clamp(18px,3vw,34px)}
+.full{grid-column:1/-1}
+textarea.fld{min-height:104px;resize:vertical}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{min-height:44px;border-radius:999px;border:0;background:var(--fog);padding:0 16px;font-weight:700;font-size:14px}
+.picks p{margin:0;font-size:15px;color:var(--steel)}
+.err{color:#A3170F;font-weight:700;margin:8px 0 0}
+.way{display:block;text-decoration:none;padding:20px 0;border-bottom:2px solid var(--ink)}
+.way small{display:block;font-size:15px;font-weight:600}
+.way b{font-size:clamp(20px,2.3vw,28px);font-weight:900;overflow-wrap:anywhere}
+footer{padding-block:44px 32px}
+footer .top{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between;padding-bottom:26px;border-bottom:1px solid #3b3630}
+footer .lg{display:flex;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:12px 18px}
+footer .lg img{height:66px;width:auto}footer .lg img+img{height:28px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer nav a{padding:10px 0;font-weight:700;text-decoration:none}
+footer .bot{padding-top:20px;font-size:14px;color:#CFCBC4;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.fab svg{width:30px;height:30px}
+
+@media(max-width:1060px){
+  .burger{display:block}.hd .btn{display:none}
+  .nav{position:fixed;inset:var(--hd) 0 auto 0;flex-direction:column;background:#fff;padding:8px var(--g) 22px;border-bottom:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.12);visibility:hidden;opacity:0}
+  .nav a{font-size:18px;padding:14px 4px;border-radius:0;border-bottom:1px solid var(--line)}
+  body.open .nav{visibility:visible;opacity:1}
+}
+@media(max-width:860px){
+  .head,.abt,.cg,.svc,.grp,.mk{grid-template-columns:minmax(0,1fr)}
+  .hero .in{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hero .tx{padding-bottom:calc(58vw + 34px);padding-right:0}
+  .hero .shot,.hero .edge{inset:auto 0 0 0;height:60vw}
+  .hero .shot{clip-path:polygon(0 14%,100% 0,100% 100%,0 100%)}
+  .hero .edge{height:calc(60vw + 12px);clip-path:polygon(0 14%,100% 0,100% 60%,0 60%)}
+  .stats .in{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div div{padding:18px 12px 18px 0}
+  .vg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pr{grid-template-columns:minmax(0,1fr)}.pr>img{max-height:320px}
+  .flt{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tour{aspect-ratio:4/3}
+  .dg{grid-template-columns:minmax(0,1fr)}.dg .pic{padding:18px}.dg .pic img{max-width:150px}
+}
+@media(max-width:520px){
+  .steps,.form{grid-template-columns:minmax(0,1fr)}
+  .bg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bc{padding:12px}.bc img{height:120px}
+  .mk div{grid-template-columns:96px minmax(0,1fr);gap:16px;padding:18px}
+  .tl{gap:8px}.tl button{font-size:13px}
+  .acts .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+  <a href="#inicio" aria-label="Tire Depot, inicio"><img class="logo" src="img/logo-tiredepot.webp" alt="Reencauchadora Tire Depot" width="87" height="60"></a>
+  <nav class="nav" id="nav" aria-label="Principal"><a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#recorrido">Recorrido 360</a><a href="#bandas">Bandas</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
+  <a class="btn gold" href="#contacto">Cotizar</a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+</div></header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="edge"></div><div class="shot" role="img" aria-label="Técnico de Tire Depot trabaja una llanta de camión en la planta"></div>
+  <div class="in"><div class="tx">
+    <span class="kick">Reencauchadora en Costa Rica</span>
+    <h1>Reencauche para llantas que trabajan</h1>
+    <p>Reencauchamos llantas de camión, bus, agrícolas, de montacarga e industriales, con departamento técnico, inspección de flotas y servicio móvil.</p>
+    <div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="#contacto" data-msg="Hola, quisiera cotizar un reencauche con Tire Depot."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Cotizar por WhatsApp</a><a class="btn line" href="#bandas">Ver bandas</a></div>
+  </div></div>
+</section>
+
+<section class="stats dark" aria-label="Tire Depot en cifras"><div class="in">
+  <div><b>62+</b><span>años de trayectoria de Grupo Fanast</span></div>
+  <div><b>5</b><span>tipos de vehículo y equipo</span></div>
+  <div><b>92</b><span>diseños de banda en catálogo</span></div>
+  <div><b>383</b><span>medidas de banda</span></div>
+</div></section>
+
+<section class="sec" id="servicios"><div class="in">
+  <div class="head"><h2>Servicio en planta y donde está su flota</h2><p class="lead">Le ayudamos a decidir qué llantas se pueden reencauchar y con qué banda, según la ruta y la carga.</p></div>
+  <div class="svc">
+    <div><h3>Departamento técnico</h3><p>Asesoría para elegir el diseño de banda, el ancho y la profundidad que corresponden a cada eje y operación.</p></div>
+    <div><h3>Inspección de flotas</h3><p>Revisión del estado y desgaste de sus llantas para saber cuáles seguir usando, rotar o reencauchar.</p></div>
+    <div><h3>Servicio móvil</h3><p>Atención en las instalaciones del cliente para flotas, agro e industria.</p></div>
+  </div>
+</div></section>
+
+<section class="sec veh"><div class="in">
+  <div class="head"><h2>¿Qué reencauchamos?</h2><p class="lead">Elija su equipo y empezamos la cotización con ese dato.</p></div>
+  <div class="vg" id="vg"></div>
+</div></section>
+
+<section class="sec" id="proceso"><div class="in">
+  <div class="head"><h2>Así se reencaucha una llanta</h2><p class="lead">Se conserva la carcasa en buen estado y se le coloca una banda de rodamiento nueva.</p></div>
+  <div class="pr"><img src="img/planta-vulcanizado.webp" alt="Autoclaves del área de vulcanizado de Tire Depot" loading="lazy"><ol class="steps">
+    <li><h3>Inspección</h3><p>Se revisa la carcasa por dentro y por fuera para confirmar que es apta.</p></li>
+    <li><h3>Raspado</h3><p>Se retira la banda gastada y se deja la superficie pareja.</p></li>
+    <li><h3>Escareado</h3><p>Se limpian y preparan los daños de la carcasa antes de repararlos.</p></li>
+    <li><h3>Cementado</h3><p>Se aplica el cemento que ayuda a unir la carcasa con la banda.</p></li>
+    <li><h3>Corte y embandado</h3><p>La banda se corta a la medida de la llanta y se coloca sobre la carcasa.</p></li>
+    <li><h3>Vulcanizado</h3><p>El calor y la presión de la autoclave unen la banda a la carcasa.</p></li>
+  </ol></div>
+</div></section>
+
+<section class="sec dark" id="recorrido"><div class="in">
+  <div class="head"><h2>Entre a la planta en 360</h2><p class="lead">Camine por las tres áreas de la reencauchadora y mire en todas las direcciones.</p></div>
+  <a class="tour" id="tour" href="https://www.360.cr/tiredepot/" target="_blank" rel="noopener">
+    <img id="tourImg" src="img/planta-corte.webp" alt="Vista de la planta de Tire Depot">
+    <div class="go"><span class="btn gold">Iniciar recorrido 360</span><span id="tourCap">Corte de banda y producto terminado</span></div>
+  </a>
+  <div class="tl" id="tl"></div>
+  <p class="tnote">También puede <a href="https://www.360.cr/tiredepot/" target="_blank" rel="noopener">abrir el recorrido en una pestaña nueva</a>. Fotografía 360: Isaac Martínez.</p>
+</div></section>
+
+<section class="sec cat" id="bandas"><div class="in">
+  <div class="head"><h2>Encuentre la banda para su operación</h2><p class="lead">Filtre por aplicación, eje o ancho. Toque un diseño para ver sus medidas y agregarlo a la cotización.</p></div>
+  <div class="mk">
+    <div><img src="img/m-hb.webp" alt="H.B. plus Bandamatic"><section><h3>H.B. plus Bandamatic</h3><p>Banda para reencauche fabricada en México, con presencia en más de 50 países y certificación ISO 9001:2015.</p></section></div>
+    <div><img src="img/m-premier.webp" alt="Premier"><section><h3>Premier</h3><p>Banda para reencauche. Consúltenos los diseños y medidas disponibles.</p></section></div>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Aplicación"></div>
+  <div class="flt">
+    <div><label for="fq">Buscar diseño</label><input class="fld" id="fq" type="search" placeholder="Ej.: BTM, SAM, WH" autocomplete="off"></div>
+    <div><label for="fe">Eje</label><select class="fld" id="fe"><option value="">Todos</option><option value="libre">Libre (dirección y remolque)</option><option value="traccion">Tracción</option></select></div>
+    <div><label for="fw">Ancho en mm</label><input class="fld" id="fw" inputmode="numeric" placeholder="Ej.: 219" autocomplete="off"></div>
+    <button class="btn line" id="clr" type="button">Limpiar</button>
+  </div>
+  <p class="cnt" id="cnt" role="status"></p>
+  <div class="bg" id="bg"></div>
+  <div class="more"><button class="btn" id="more" type="button">Ver todos</button></div>
+  <p class="src">Diseños y medidas de los catálogos de H.B. plus Bandamatic. Por la flexibilidad del hule, las medidas pueden variar un poco. Confirme la disponibilidad con un asesor.</p>
+</div></section>
+
+<section class="sec" id="nosotros"><div class="in">
+  <div class="abt">
+    <div><h2>La reencauchadora de Grupo Fanast</h2>
+      <p class="lead" style="margin-top:20px">Grupo Fanast es un grupo empresarial costarricense con más de 62 años de experiencia. Tire Depot es su división de reencauche.</p>
+      <p class="lead">Trabajamos con los mismos valores del grupo: calidad, confianza, innovación, compromiso y orientación al cliente.</p>
+      <p class="lead">Reencauchar aprovecha una carcasa que todavía sirve, por lo que se desecha menos y se compra menos llanta nueva.</p></div>
+    <img class="p" src="img/planta-taller.webp" alt="Interior del taller de Tire Depot" loading="lazy">
+  </div>
+  <div class="grp">
+    <div><img src="img/logo-adnat.svg" alt="AD NAT"><h3>AD NAT</h3><p>Importación y distribución de llantas, lubricantes, baterías, filtros y otros productos automotrices.</p></div>
+    <div><img src="img/logo-automecanix.webp" alt="Auto Mecanix" loading="lazy"><h3>Auto Mecanix</h3><p>Centros de servicio en Aguas Zarcas, San Sebastián, Pavas, Ciudad Quesada y Liberia.</p></div>
+    <div><img src="img/logo-naturalrecycle.webp" alt="Natural Recycle" loading="lazy"><h3>Natural Recycle</h3><p>División ambiental para la disposición responsable de llantas, baterías y aceites usados, con gestores autorizados.</p></div>
+  </div>
+</div></section>
+
+<section class="sec ct" id="contacto"><div class="in cg">
+  <div>
+    <h2>Pida su cotización</h2>
+    <p class="lead" style="margin:14px 0 26px">Complete los datos y abra WhatsApp con el mensaje listo para enviar.</p>
+    <form class="form" id="qform" novalidate>
+      <div><label class="l" for="cName">Nombre</label><input class="fld" id="cName" autocomplete="name"></div>
+      <div><label class="l" for="cCo">Empresa</label><input class="fld" id="cCo" autocomplete="organization"></div>
+      <div><label class="l" for="cVeh">Vehículo o equipo</label><select class="fld" id="cVeh"></select></div>
+      <div><label class="l" for="cSvc">Servicio</label><select class="fld" id="cSvc"><option>Reencauche</option><option>Inspección de flotas</option><option>Servicio móvil</option><option>Asesoría técnica</option></select></div>
+      <div><label class="l" for="cSize">Medida de la llanta</label><input class="fld" id="cSize" placeholder="Ej.: 295/80 R22.5" autocomplete="off"></div>
+      <div><label class="l" for="cQty">Cantidad de llantas</label><input class="fld" id="cQty" inputmode="numeric" placeholder="Ej.: 10" autocomplete="off"></div>
+      <div class="full"><label class="l">Bandas elegidas</label><div class="picks" id="picks"></div></div>
+      <div class="full"><label class="l" for="cMsg">Detalles</label><textarea class="fld" id="cMsg" placeholder="Ruta, carga o lo que nos quiera contar"></textarea></div>
+      <div class="full"><a class="btn gold" id="send" href="https://wa.me/50660572989" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Abrir WhatsApp</a><p class="err" id="err" role="alert" hidden>Escriba su nombre para continuar.</p></div>
+    </form>
+  </div>
+  <div>
+    <h3 style="margin-top:8px">Contacto directo</h3>
+    <a class="way wa" id="wWa" target="_blank" rel="noopener" href="https://wa.me/50660572989" data-msg="Hola, quisiera información de Tire Depot."><small>WhatsApp</small><b>+506 6057-2989</b></a>
+    <a class="way" href="tel:+50660572989"><small>Teléfono</small><b>+506 6057-2989</b></a>
+    <a class="way" href="mailto:ventas@fanast.com"><small>Correo de ventas</small><b>ventas@fanast.com</b></a>
+    <a class="way" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Automecanix+San+Sebasti%C3%A1n+San+Jos%C3%A9+Costa+Rica"><small>Dirección (abrir en Google Maps)</small><b>San Sebastián, San José</b><small>Contiguo al parqueo de Walmart, junto a Auto Mecanix</small></a>
+    <h3 style="margin:36px 0 10px">¿Tiene una flota?</h3>
+    <p style="font-weight:500">Pida una inspección y revisamos el estado de sus llantas en sus instalaciones.</p>
+    <a class="btn wa" target="_blank" rel="noopener" href="#contacto" data-msg="Hola, quisiera agendar una inspección de flota con Tire Depot.">Agendar inspección</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="in">
+  <div class="top"><div class="lg"><img src="img/logo-tiredepot.webp" alt="Tire Depot"><img src="img/logo-fanast.webp" alt="Grupo Fanast"></div>
+  <nav aria-label="Pie"><a href="#servicios">Servicios</a><a href="#recorrido">Recorrido 360</a><a href="#bandas">Bandas</a><a href="#contacto">Contacto</a></nav></div>
+  <div class="bot"><span>© <span id="yr">2026</span> Reencauchadora Tire Depot, Grupo Fanast. San Sebastián, San José, Costa Rica</span><span>+506 6057-2989 · ventas@fanast.com</span></div>
+</div></footer>
+
+<a class="fab wa" href="https://wa.me/50660572989" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-msg="Hola, quisiera información de Tire Depot."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<dialog id="dlg" aria-labelledby="dT"></dialog>
+
+<script>
+/* ===== CONFIG: edite estos valores ===== */
+const CONFIG={whatsapp:'50660572989',email:'ventas@fanast.com',tour:'https://www.360.cr/tiredepot/'};
+/* Bandas: [diseño, aplicación, eje, sirve en diagonal (1/0), "base|profundidad en 32avos|ancho mm|ancho pulg;..."] */
+const B=[
+  ["HS", "largo", "libre", 1, "70|11|178|7;73|11|187|7 3/8;75|11|194|7 5/8;80|11|203|8;85|11|219|8 5/8"],
+  ["BCH", "largo", "libre", 1, "70|11|178|7"],
+  ["BTR", "largo", "libre", 1, "70|11|178|7"],
+  ["GAP", "largo", "traccion", 0, "75|12|194|7 5/8;80|12|203|8;85|12|219|8 5/8;90|12|229|9"],
+  ["ZE", "largo", "libre", 0, "75|18|194|7 5/8;80|18|203|8;85|18|219|8 5/8;90|18|229|9;93|20|240|9 3/8;97|20|250|9 7/8"],
+  ["TRA", "largo", "libre", 1, "75|12|194|7 5/8;80|12|203|8;82|12|210|8 1/4;85|12|219|8 5/8;90|12|230|9;93|12|240|9 3/8;97|12|250|9 7/8"],
+  ["MAP", "largo", "libre", 0, "90|18|229|9"],
+  ["CB", "largo", "libre", 1, "70|11|178|7;75|11|194|7 5/8;80|11|203|8;50|14|127|5;56|14|146|5 3/4;60|14|152|6;70|16|178|7;75|16|194|7 5/8;80|17|203|8;85|17|219|8 5/8"],
+  ["RAP", "largo", "libre", 0, "75|15|194|7 5/8;80|15|203|8;82|15|210|8 1/4;85|15|219|8 5/8;90|15|229|9;92|15|235|9 1/4;96|15|248|9 3/4;100|15|254|10;104|15|267|10 1/2"],
+  ["RAPM", "largo", "libre", 1, "82|15|210|8 1/4;85|15|219|8 5/8;90|15|229|9"],
+  ["RAP-L", "largo", "libre", 1, "75|15|194|7 5/8;80|15|203|8;85|15|219|8 5/8"],
+  ["BST", "largo", "libre", 0, "85|16|219|8 5/8;90|16|229|9"],
+  ["RT", "largo", "traccion", 1, "84|14|216|8 1/2;90|14|229|9;57|18|150|5 7/8;62|18|159|6 1/4;65|18|168|6 5/8;75|18|194|7 5/8;80|18|203|8;82|18|210|8 1/4;84|18|215|8 4/8;85|18|219|8 5/8;90|18|229|9;92|18|235|9 1/4;70|22|178|7;75|22|194|7 5/8;80|22|203|8;82|22|210|8 1/4;85|22|219|8 5/8;90|22|230|9;92|22|235|9 1/4;97|22|250|9 7/8"],
+  ["BTM", "largo", "traccion", 0, "80|18|203|8;85|18|219|8 5/8;90|18|229|9;94|18|240|9 1/2;82|22|210|8 1/4;85|22|219|8 5/8;90|22|229|9;82|26|210|8 1/4;85|26|219|8 5/8;90|26|229|9;94|26|240|9 3/4"],
+  ["MTM", "largo", "traccion", 0, "100|23|254|10;104|23|267|10 1/2"],
+  ["LDL", "largo", "traccion", 0, "85|18|219|8 5/8"],
+  ["LDL1", "largo", "traccion", 0, "85|18|219|8 5/8;90|18|230|9"],
+  ["BAPM", "largo", "libre", 1, "75|18|194|7 5/8;80|18|203|8;85|18|219|8 5/8;90|18|229|9;92|18|235|9 1/4"],
+  ["SAW", "largo", "libre", 1, "75|15|194|7 5/8;80|15|203|8;85|15|219|8 5/8;90|15|229|9;94|15|240|9 1/2;97|15|250|9 7/8"],
+  ["SAWL", "largo", "libre", 1, "85|12|219|8 5/8;90|12|230|9;97|12|250|9 7/8"],
+  ["B20", "single", "single", 0, "112|14|287|11 1/4;115|14|295|11 5/8;112|16.5|287|11 1/4;115|16.5|295|11 5/8;152|16.5|387|15 1/4"],
+  ["SWT", "single", "single", 0, "124|16|320|12 1/2"],
+  ["STC", "single", "single", 0, "115|18|295|11 5/8"],
+  ["TR1", "single", "single", 0, "112|18|285|11 1/4;115|18|295|11 5/8"],
+  ["TR2", "single", "single", 0, "115|18|295|11 5/8"],
+  ["SA", "regional", "libre", 0, "75|18|194|7 5/8;80|18|203|8;82|18|210|8 1/4;85|18|219|8 5/8;90|18|229|9;92|18|235|9 1/4"],
+  ["SA15", "regional", "libre", 0, "80|15|203|8;85|15|219|8 5/8;90|15|229|9;92|15|235|9 1/4"],
+  ["SA1", "regional", "libre", 0, "85|18|219|8 5/8;90|18|230|9;94|18|240|9 3/8;97|18|250|9 7/8"],
+  ["SAP", "regional", "ambos", 1, "70|17.5|180|7;74|17.5|190|7 1/2;80|17.5|203|8;82|17.5|210|8 1/4;85|17.5|219|8 5/8;90|17.5|229|9;94|17.5|240|9 1/2;97|17.5|250|9 7/8;102|17.5|260|10 1/4"],
+  ["SAM", "regional", "ambos", 0, "57|18|149|5 7/8;62|18|159|6 1/4;65|18|168|6 5/8;70|18|180|7;75|18|194|7 5/8;80|18|203|8;82|18|210|8 1/4;85|18|219|8 5/8;90|18|229|9;92|18|235|9 1/4;94|18|241|9 1/2;97|18|250|9 7/8;102|18|260|10 1/4;105|18|270|10 5/8"],
+  ["LW", "regional", "libre", 1, "80|22|203|8;85|22|219|8 5/8;90|22|229|9;92|22|235|9 1/4;97|22|250|9 7/8;104|22|267|10 1/2"],
+  ["MT", "regional", "traccion", 0, "75|18|194|7 5/8;80|18|203|8;85|18|219|8 5/8;90|18|229|9"],
+  ["ZEM", "regional", "ambos", 1, "70|18|180|7;74|18|190|7 1/2"],
+  ["ZEM1", "regional", "ambos", 1, "85|20|219|8 5/8;90|20|230|9;94|20|240|9 3/8;97|20|250|9 7/8;102|20|260|10 1/4"],
+  ["BMM", "regional", "traccion", 0, "70|18|203|8;74|18|219|8 5/8"],
+  ["DD", "regional", "traccion", 0, "70|18|180|7;74|18|190|7 1/2;94|26|240|9 3/8;97|26|250|9 7/8;102|26|260|10 1/4"],
+  ["DDL", "regional", "traccion", 0, "90|23|230|9;94|23|240|9 1/2;97|23|250|9 7/8;102|23|260|10 1/4;105|23|270|10 5/8"],
+  ["DDM", "regional", "traccion", 0, "97|26|250|9 7/8"],
+  ["DT", "regional", "traccion", 0, "70|22|180|7;74|22|190|7 1/2;80|24|203|8;85|24|220|8 5/8;90|24|229|9"],
+  ["BL", "regional", "traccion", 0, "85|15|220|8 5/8;90|15|230|9;94|15|240|9 1/2;97|15|250|9 7/8"],
+  ["BLI", "regional", "traccion", 0, "80|12|203|8;82|12|210|8 1/4;85|12|219|8 5/8;90|12|229|9"],
+  ["BT", "regional", "traccion", 0, "80|19|203|8;85|19|219|8 5/8;90|19|229|9"],
+  ["BT2", "regional", "traccion", 0, "80|26|203|8;85|26|219|8 5/8;90|26|229|9"],
+  ["BNT", "regional", "traccion", 0, "97|23|250|9 7/8;102|23|260|10 1/4;105|23|270|10 5/8"],
+  ["WD", "regional", "traccion", 0, "97|24|250|9 7/8;102|24|260|10 1/4;105|24|270|10 5/8"],
+  ["WE", "regional", "traccion", 0, "85|24|219|8 5/8;90|24|229|9;97|24|250|9 7/8;102|24|260|10 1/4;107|24|275|10 7/8"],
+  ["GRIP", "regional", "traccion", 0, "70|22|178|7;75|22|194|7 5/8;80|22|203|8;85|22|219|8 5/8"],
+  ["MTM2", "regional", "traccion", 0, "80|26|203|8;85|26|219|8 5/8;90|26|229|9;94|26|241|9 1/2;97|26|250|9 7/8"],
+  ["MTM3", "regional", "traccion", 0, "82|26|210|8 1/4;85|26|219|8 5/8;90|26|229|9"],
+  ["BMB", "regional", "traccion", 0, "75|22|190|7 1/2;90|23|230|9;85|26|219|8 5/8;94|26|240|9 1/2;97|26|250|9 7/8;102|26|260|10 1/4"],
+  ["BR", "regional", "traccion", 0, "64|16|165|6 1/2;70|16|178|7;76|17|197|7 3/4;80|17|203|8;92|18|235|9 1/4"],
+  ["BTM2", "regional", "traccion", 0, "103|23|264|10 3/8;107|23|275|10 7/8"],
+  ["PR", "regional", "traccion", 0, "77|26|200|7 7/8;82|26|210|8 1/4;85|26|219|8 5/8;97|26|250|9 7/8"],
+  ["AS", "regional", "traccion", 0, "97|24|250|9 7/8;102|24|260|10 1/4"],
+  ["BM", "regional", "traccion", 0, "102|25|260|10 1/4;105|25|270|10 5/8"],
+  ["DL1", "urbano", "traccion", 0, "64|21|165|6 1/2;67|21|175|6 7/8;72|21|185|7 1/4"],
+  ["S", "urbano", "ambos", 1, "54|14|138|5 1/2;56|14|146|5 3/4;75|15|194|7 5/8;80|15|203|8;85|15|219|8 5/8"],
+  ["BUB", "urbano", "ambos", 0, "97|22|250|9 7/8;94|26|240|9 1/2"],
+  ["GC", "urbano", "ambos", 1, "60|14|152|6"],
+  ["WHR", "urbano", "ambos", 0, "75|24|194|7 5/8;80|24|203|8;85|24|219|8 5/8;92|24|235|9 1/4;97|24|250|9 7/8;103|24|263|10 3/8"],
+  ["CR", "urbano", "ambos", 0, "80|18|203|8;92|18|235|9 1/4;100|18|254|10;104|18|267|10 1/2"],
+  ["B43", "urbano", "traccion", 0, "90|20|230|9;94|20|240|9 1/2"],
+  ["BAR", "urbano", "traccion", 0, "55|12|143|5 5/8;61|12|156|6 1/8;64|12|165|6 1/2"],
+  ["UM", "urbano", "traccion", 0, "70|16|178|7;74|16|190|7 1/2;80|18|203|8;97|19|250|9 7/8;85|23|219|8 5/8;90|23|230|9;94|23|240|9 1/2;97|23|250|9 7/8;102|23|260|10 1/4"],
+  ["UHS", "urbano", "traccion", 0, "70|16|180|7;74|16|190|7 1/2"],
+  ["WT", "urbano", "traccion", 0, "80|26|203|8;85|26|219|8 5/8"],
+  ["WM", "urbano", "traccion", 0, "82|26|210|8 1/4;85|26|219|8 5/8;90|26|230|9;94|26|241|9 1/2;97|26|250|9 7/8;102|26|260|10 1/4;105|26|270|10 5/8"],
+  ["ZY2", "urbano", "traccion", 0, "85|22|219|8 5/8;90|22|229|9;94|22|240|9 1/2;97|22|250|9 7/8;102|22|260|10 1/4"],
+  ["ZY2M", "urbano", "traccion", 0, "90|23|230|9;94|23|240|9 3/4;97|23|250|9 7/8;102|23|260|10 1/4"],
+  ["WW", "urbano", "traccion", 0, "130|18|330|13;142|21|362|14 1/4"],
+  ["LPD", "urbano", "traccion", 0, "97|21|250|9 7/8;102|21|260|10 1/4;105|21|270|10 5/8"],
+  ["DY", "mixto", "traccion", 0, "90|21|230|9;94|21|240|9 1/2;85|23|219|8 5/8;97|26|250|9 7/8"],
+  ["TC", "mixto", "traccion", 1, "52|14|133|5 1/4;54|14|140|5 1/2;56|14|146|5 3/4;60|14|152|6;65|15|168|6 5/8;70|15|179|7;75|20|194|7 5/8;80|20|203|8;85|20|219|8 5/8"],
+  ["LT", "mixto", "multi", 0, "80|15|203|8;84|15|216|8 1/2"],
+  ["CROSS", "mixto", "traccion", 1, "55|15|143|5 5/8;60|15|152|6;65|15|168|6 5/8;70|20|178|7;75|20|194|7 5/8;85|20|219|8 5/8"],
+  ["CROSS1", "mixto", "traccion", 1, "60|20|152|6;65|20|168|6 5/8;80|20|203|8"],
+  ["AT", "mixto", "traccion", 0, "82|28|210|8 1/4;85|28|219|8 5/8;90|28|230|9;94|28|240|9 1/2;97|28|250|9 7/8;102|28|260|10 1/4"],
+  ["ATL", "mixto", "traccion", 0, "82|22|210|8 1/4;85|22|220|8 5/8;90|22|230|9;94|22|240|9 3/8;97|22|250|9 7/8;102|22|260|10 1/4"],
+  ["LL", "mixto", "traccion", 1, "70|20|178|7;74|20|190|7 1/2;75|24|194|7 5/8;80|24|203|8;85|24|219|8 5/8;95|24|244|9 5/8"],
+  ["MLZ", "mixto", "traccion", 1, "94|23|240|9 1/2;97|23|250|9 7/8;85|29|219|8 5/8;90|29|230|9;97|29|250|9 1/2"],
+  ["WH", "mixto", "traccion", 1, "80|26|203|8;84|26|216|8 1/2;90|26|229|9;94|26|241|9 1/2;97|26|250|9 7/8;105|26|267|10 5/8"],
+  ["WB", "mixto", "traccion", 0, "127|21|327|12 7/8"],
+  ["DL", "regional", "traccion", 0, "75|22|194|7 5/8;80|22|203|8;82|22|210|8 1/4;85|22|219|8 5/8;90|22|229|9"],
+  ["BGW", "fuera", "traccion", 1, "142|32|360|14 1/4"],
+  ["WBL", "fuera", "traccion", 0, "142|24|362|14 1/4"],
+  ["ML", "fuera", "traccion", 1, "85|22|219|8 5/8;80|28|203|8;85|28|219|8 5/8;92|28|235|9 1/4;97|28|250|9 7/8"],
+  ["SM", "fuera", "traccion", 0, "70|22|180|7;74|22|190|7 1/2;85|27|219|8 1/2;90|27|230|9;94|27|240|9 1/2;97|27|250|9 7/8;107|32|276|10 7/8"],
+  ["LL1", "fuera", "traccion", 1, "84|32|217|8 1/2"],
+  ["BCT", "fuera", "ambos", 1, "100|26|254|10;113|26|289|11 3/8"],
+  ["SLICK", "industrial", "industrial", 0, "130|14|330|13;80|18|203|8"],
+  ["S72", "industrial", "industrial", 0, "104|37|266|10 1/2"],
+  ["KAJ7", "industrial", "industrial", 0, "95|29|245|9 5/8;105|29|269|10 5/8"]
+];
+{
+const $=i=>document.getElementById(i);
+const APP={largo:'Largo recorrido',regional:'Regional',urbano:'Urbano',mixto:'Mixto (carretera y lastre)',fuera:'Fuera de carretera',industrial:'Industrial',single:'Llanta sencilla ancha'};
+const AX={libre:'Eje libre',traccion:'Eje de tracción',ambos:'Eje libre y de tracción',multi:'Multitracción',single:'Single tire',industrial:'Industrial y montacarga'};
+const VEH=[['camion','Camión'],['bus','Bus'],['agricola','Agrícola'],['montacarga','Montacarga'],['industrial','Industrial']];
+const TOUR=[['inspeccion','Inspección y raspado'],['escareado','Cementado y escareado'],['corte','Corte de banda y producto terminado']];
+const L=B.map(([n,g,e,d,s])=>({n,g,e,d,s:s.split(';').map(r=>{const[b,p,mm,i]=r.split('|');return{c:b+' '+n+' '+p,p:+p,mm:+mm,i}})}));
+const wa=m=>'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(m);
+const store={get(){try{return JSON.parse(localStorage.getItem('td-bandas'))||[]}catch(e){return[]}},set(v){try{localStorage.setItem('td-bandas',JSON.stringify(v))}catch(e){}}};
+const all=new Set(L.flatMap(b=>b.s.map(s=>s.c)));
+let pick=store.get().filter(c=>all.has(c)),app='',full=false;
+
+document.querySelectorAll('.wa').forEach(a=>a.href=wa(a.dataset.msg));
+$('yr').textContent=new Date().getFullYear();
+
+/* vehículos */
+$('vg').innerHTML=VEH.map(([k,n])=>`<button type="button" data-v="${n}"><img src="img/v-${k}.webp" alt=""><b>${n}</b><span>Cotizar</span></button>`).join('');
+$('cVeh').innerHTML=VEH.map(v=>`<option>${v[1]}</option>`).join('')+'<option>Otro</option>';
+$('vg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('cVeh').value=b.dataset.v;$('cVeh').dispatchEvent(new Event('input',{bubbles:true}));$('contacto').scrollIntoView();$('cName').focus({preventScroll:true})});
+
+/* recorrido 360: dentro de la página en su propio dominio; en la vista previa de Claude abre otra pestaña */
+const preview=/claude/i.test(location.hostname)||(self!==top&&/claude/i.test(document.referrer));
+$('tl').innerHTML=TOUR.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k==='corte'}"><img src="img/planta-${k}.webp" alt="" loading="lazy">${n}</button>`).join('');
+$('tl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('tl').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=$('tour').querySelector('iframe');if(f)f.remove();$('tourImg').src='img/planta-'+b.dataset.k+'.webp';$('tourCap').textContent=b.textContent});
+$('tour').addEventListener('click',e=>{if(preview||e.metaKey||e.ctrlKey)return;e.preventDefault();if($('tour').querySelector('iframe'))return;const f=document.createElement('iframe');f.src=CONFIG.tour;f.title='Recorrido 360 de Tire Depot';f.allow='fullscreen; gyroscope; accelerometer';f.allowFullscreen=true;$('tour').append(f)});
+
+/* catálogo */
+const rng=s=>{const p=[...new Set(s.map(x=>x.p))].sort((a,b)=>a-b);return p.length>1?p[0]+' a '+p[p.length-1]+'/32':p[0]+'/32'};
+const src=n=>'img/b/'+n.toLowerCase()+'.webp';
+$('chips').innerHTML=[['','Todas'],...Object.entries(APP)].map(([k,n])=>`<button type="button" class="chip" data-k="${k}">${n}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){app=b.dataset.k;full=false;draw()}});
+for(const i of['fq','fe','fw'])$(i).addEventListener('input',()=>{full=false;draw()});
+$('clr').addEventListener('click',()=>{app='';full=false;$('fq').value=$('fe').value=$('fw').value='';draw()});
+$('more').addEventListener('click',()=>{full=true;draw()});
+function draw(){
+  const q=$('fq').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''),ax=$('fe').value,w=parseInt($('fw').value,10);
+  const r=L.filter(b=>(!app||b.g===app)&&(!q||b.n.replace('-','').includes(q)||b.s.some(s=>s.c.replace(/[^A-Z0-9]/g,'').startsWith(q)))&&(!ax||b.e===ax||b.e==='ambos'||(ax==='traccion'&&b.e==='multi'))&&(!(w>=100)||b.s.some(s=>Math.abs(s.mm-w)<=2)));
+  $('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===app));
+  $('cnt').textContent=r.length?r.length+(r.length===1?' diseño':' diseños'):'No hay diseños con esos filtros. Pruebe otro ancho o consúltenos.';
+  const v=full?r:r.slice(0,18);
+  $('bg').innerHTML=v.map(b=>`<button type="button" class="bc" data-n="${b.n}"><img src="${src(b.n)}" alt="Banda ${b.n}" loading="lazy"><b>${b.n}</b><span>${APP[b.g]}</span>${/single|ind/.test(b.e)?'':'<span>'+AX[b.e]+'</span>'}<span>${b.s.length} ${b.s.length===1?'medida':'medidas'}, ${rng(b.s)}</span></button>`).join('');
+  $('more').parentNode.hidden=v.length===r.length;$('more').parentNode.style.display=v.length===r.length?'none':'';
+  $('more').textContent='Ver los '+r.length+' diseños';
+}
+$('bg').addEventListener('click',e=>{const b=e.target.closest('.bc');if(b)show(L.find(x=>x.n===b.dataset.n))});
+function show(b){
+  $('dlg').innerHTML=`<div class="dg"><div class="pic"><img src="${src(b.n)}" alt="Banda ${b.n}"></div><div class="bd"><button type="button" class="x" aria-label="Cerrar">×</button><h3 id="dT">${b.n}</h3><p style="margin:8px 0 0">${APP[b.g]}. ${/single|ind/.test(b.e)?'':AX[b.e]+'.'} ${b.g==='industrial'?'':b.d?'Para llanta radial y diagonal.':'Para llanta radial.'}</p>
+  <table><thead><tr><th>Código</th><th>Ancho</th><th>Prof.</th><th>Cotización</th></tr></thead><tbody>${b.s.map(s=>`<tr><td><b>${s.c}</b></td><td><span style="white-space:nowrap">${s.mm} mm</span><br>${s.i}"</td><td>${s.p}/32</td><td><button type="button" class="add" data-c="${s.c}"></button></td></tr>`).join('')}</tbody></table>
+  <button type="button" class="btn gold" id="dGo">Ir a la cotización</button></div></div>`;
+  marks();$('dlg').showModal();$('dlg').scrollTop=0;
+}
+function marks(){$('dlg').querySelectorAll('.add').forEach(a=>{const on=pick.includes(a.dataset.c);a.setAttribute('aria-pressed',on);a.textContent=on?'Quitar':'Agregar';a.setAttribute('aria-label',(on?'Quitar ':'Agregar ')+a.dataset.c)})}
+function toggle(c){pick=pick.includes(c)?pick.filter(x=>x!==c):[...pick,c];store.set(pick);picks()}
+$('dlg').addEventListener('click',e=>{
+  if(e.target===$('dlg')||e.target.closest('.x'))return $('dlg').close();
+  const a=e.target.closest('.add');if(a){toggle(a.dataset.c);marks();return}
+  if(e.target.closest('#dGo')){$('dlg').close();$('contacto').scrollIntoView()}
+});
+
+/* cotización */
+function picks(){$('picks').innerHTML=pick.length?pick.map(c=>`<button type="button" data-c="${c}" aria-label="Quitar ${c}">${c} ×</button>`).join(''):'<p>Ninguna. Agréguelas desde el <a href="#bandas">catálogo de bandas</a> o déjelo así y le recomendamos una.</p>';link()}
+$('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggle(b.dataset.c)});
+function link(){
+  const v=i=>$(i).value.trim();
+  const m=[`Hola, soy ${v('cName')}${v('cCo')?' de '+v('cCo'):''}. Quisiera una cotización de Tire Depot.`,`Servicio: ${v('cSvc')}`,`Equipo: ${v('cVeh')}`,v('cSize')&&`Medida de llanta: ${v('cSize')}`,v('cQty')&&`Cantidad: ${v('cQty')}`,pick.length&&`Bandas: ${pick.join(', ')}`,v('cMsg')].filter(Boolean).join('\n');
+  $('send').href=wa(m);
+}
+$('qform').addEventListener('input',()=>{link();if($('cName').value.trim())$('err').hidden=true});
+$('qform').addEventListener('submit',e=>{e.preventDefault();$('send').click()});
+$('send').addEventListener('click',e=>{link();if(!$('cName').value.trim()){e.preventDefault();$('err').hidden=false;$('cName').focus()}});
+
+const menu=o=>{document.body.classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o)};
+$('burger').addEventListener('click',()=>menu(!document.body.classList.contains('open')));
+$('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+draw();picks();
+}
+</script>
+</body>
+</html>
