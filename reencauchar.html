@@ -55,7 +55,9 @@
 <section class="sec"><div class="in">
   <div class="two">
     <div><h2>La carcasa ya la pagó</h2>
-      <p class="lead">Al comprar una llanta nueva se pagan la carcasa y la banda. La banda se gasta primero. Si la carcasa está sana, botarla es botar una parte de lo que usted pagó.</p>
+      <p class="lead">Cuando compra una llanta nueva, el <b>60 % del valor está en la carcasa</b>. Lo que se gasta primero es la banda. Si bota la llanta con la carcasa sana, está botando su dinero.</p>
+      <div class="split" role="img" aria-label="Del valor de una llanta nueva, 60 % es la carcasa y 40 % lo demás"><div><b>60 %</b><span>Carcasa: se puede volver a usar</span></div><div><b>40 %</b><span>Lo demás</span></div></div>
+      <p class="lose" id="lose"></p>
       <p class="lead">La asociación de reencauche de Estados Unidos (TRIB) calcula que una reencauchada cuesta entre 30 % y 50 % menos que una llanta nueva de primera calidad.</p></div>
     <img src="img/planta-corte.webp" alt="Un técnico corta la banda nueva en la planta de Tire Depot" loading="lazy">
   </div>
@@ -103,6 +105,7 @@
 <script>
 {
 const CONFIG={whatsapp:'50660572989'};
+const CARCASA=.6; /* parte del valor de la llanta nueva que está en la carcasa (dato de Tire Depot) */
 const LITROS=57; /* litros de petróleo menos por llanta de camión mediana: 22 - 7 galones (CalRecycle) */
 const $=i=>document.getElementById(i),wa=m=>'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(m);
 document.querySelectorAll('.wa').forEach(a=>a.href=wa(a.dataset.msg));
@@ -112,6 +115,7 @@ const ids=['np','nk','rp','rk','q'],num=i=>+$(i).value.replace(/\D/g,'');
 const f=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'.'),km=n=>'₡'+n.toFixed(2).replace('.',',');
 function calc(){
   const [np,nk,rp,rk,q]=ids.map(num);
+  $('lose').innerHTML=np?`En una llanta de ₡${f(np)}, son <b>₡${f(np*CARCASA)}</b> que se van a la basura.`:'';
   if(!(np&&nk&&rp&&rk&&q)){for(const i of['cn','cr'])$(i).textContent='';$('bn').style.width=$('br').style.width='0';$('bl').textContent='';$('bt').textContent='Faltan datos';$('bp').textContent='Complete todas las casillas para ver el cálculo.';$('cw').href=wa('Hola, quisiera saber cuánto cuesta reencauchar mis llantas.');return}
   const a=np/nk,b=rp/rk,m=Math.max(a,b),s=(a-b)*nk*q,p=Math.round((1-b/a)*100),t=q===1?'1 llanta':f(q)+' llantas';
   $('cn').textContent=km(a);$('cr').textContent=km(b);$('bn').style.width=a/m*100+'%';$('br').style.width=b/m*100+'%';
