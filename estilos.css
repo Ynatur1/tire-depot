@@ -66,7 +66,7 @@ button{cursor:pointer}
 .svc p{margin:8px 0 0;color:var(--steel)}
 .veh{background:var(--gold)}
 .veh .kick{color:var(--ink)}.veh .lead{color:var(--ink);font-weight:500}
-.vg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2.4vw,36px);align-items:end}
+.vg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2vw,30px);align-items:end}
 .vg button{border:0;background:none;padding:0;text-align:left}
 .vg img{height:clamp(84px,10vw,136px);width:100%;object-fit:contain;object-position:left bottom}
 .vg b{display:block;margin-top:14px;padding-top:12px;border-top:3px solid var(--ink);font-weight:900;text-transform:uppercase;font-size:clamp(15px,1.5vw,19px)}
@@ -155,6 +155,7 @@ footer .bot{padding-top:20px;font-size:14px;color:#CFCBC4;display:flex;flex-wrap
 .fab svg{width:30px;height:30px}
 
 @media(max-width:1060px){
+  .vg{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}
   .burger{display:block}.hd .btn{display:none}
   .nav{position:fixed;inset:var(--hd) 0 auto 0;flex-direction:column;background:#fff;padding:8px var(--g) 22px;border-bottom:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.12);visibility:hidden;opacity:0}
   .nav a{font-size:18px;padding:14px 4px;border-radius:0;border-bottom:1px solid var(--line)}
