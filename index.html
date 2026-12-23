@@ -29,7 +29,7 @@
 :root{--gold:#DE9800;--deep:#B87C00;--ink:#151311;--rust:#875900;--fog:#F4F4F2;--line:#E2E1DD;--steel:#5B5853;
   --f:"Montserrat","Segoe UI",Arial,sans-serif;--g:clamp(16px,4.5vw,56px);--hd:76px;color-scheme:light}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hd) + 8px);-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hd);-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -119,18 +119,18 @@ button{cursor:pointer}
 .steps p{margin:0;color:var(--steel);font-size:15.5px}
 
 .cat{background:var(--fog)}
-.mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
 .mk div{background:#fff;border-radius:20px;padding:22px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:22px;align-items:center}
 .mk img{max-height:92px;width:100%;object-fit:contain}
 .mk p{margin:4px 0 0;font-size:15px;color:var(--steel)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:none;font-weight:800;font-size:14px}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff}
-.flt{display:grid;grid-template-columns:2fr 1.4fr 1fr auto;gap:12px;align-items:end;margin-bottom:14px}
+.flt{display:grid;grid-template-columns:1.3fr 1.6fr 1.5fr 1fr auto;gap:12px;align-items:end;margin-bottom:14px}
 .flt label,.form label.l{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
 .fld{width:100%;min-height:50px;border-radius:12px;border:2px solid var(--line);background:#fff;padding:10px 14px}
 .fld:focus{border-color:var(--ink);outline:none}
-.cnt{font-weight:700;margin:0 0 14px}
+.cnt{font-weight:700;margin:0 0 14px}.vn{margin:-6px 0 18px}.chip[hidden]{display:none}
 .bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:14px}
 .bc{border:0;background:#fff;border-radius:18px;padding:16px 16px 18px;text-align:left;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .15s}
 .bc:hover{box-shadow:inset 0 0 0 2px var(--ink)}
@@ -265,7 +265,7 @@ footer .bot{padding-top:20px;font-size:14px;color:#CFCBC4;display:flex;flex-wrap
 </div></section>
 
 <section class="sec veh"><div class="in">
-  <div class="head"><h2>¿Qué reencauchamos?</h2><p class="lead">Elija su equipo y empezamos la cotización con ese dato.</p></div>
+  <div class="head"><h2>¿Qué reencauchamos?</h2><p class="lead">Elija su equipo y vea las bandas que puede usar.</p></div>
   <div class="vg" id="vg"></div>
 </div></section>
 
@@ -292,21 +292,23 @@ footer .bot{padding-top:20px;font-size:14px;color:#CFCBC4;display:flex;flex-wrap
 </div></section>
 
 <section class="sec cat" id="bandas"><div class="in">
-  <div class="head"><h2>Encuentre la banda para su operación</h2><p class="lead">Filtre por aplicación, eje o ancho. Toque un diseño para ver sus medidas y agregarlo a la cotización.</p></div>
-  <div class="mk">
-    <div><img src="img/m-hb.webp" alt="H.B. plus Bandamatic"><section><h3>H.B. plus Bandamatic</h3><p>Banda para reencauche fabricada en México, con presencia en más de 50 países y certificación ISO 9001:2015.</p></section></div>
-    <div><img src="img/m-premier.webp" alt="Premier"><section><h3>Premier</h3><p>Banda para reencauche. Consúltenos los diseños y medidas disponibles.</p></section></div>
-  </div>
+  <div class="head"><h2>Encuentre la banda para su operación</h2><p class="lead">Filtre por equipo, aplicación, eje o ancho. Toque un diseño para ver sus medidas y agregarlo a la cotización.</p></div>
   <div class="chips" id="chips" role="group" aria-label="Aplicación"></div>
   <div class="flt">
+    <div><label for="fv">Equipo</label><select class="fld" id="fv"></select></div>
     <div><label for="fq">Buscar diseño</label><input class="fld" id="fq" type="search" placeholder="Ej.: BTM, SAM, WH" autocomplete="off"></div>
     <div><label for="fe">Eje</label><select class="fld" id="fe"><option value="">Todos</option><option value="libre">Libre (dirección y remolque)</option><option value="traccion">Tracción</option></select></div>
     <div><label for="fw">Ancho en mm</label><input class="fld" id="fw" inputmode="numeric" placeholder="Ej.: 219" autocomplete="off"></div>
     <button class="btn line" id="clr" type="button">Limpiar</button>
   </div>
   <p class="cnt" id="cnt" role="status"></p>
+  <p class="vn" id="vn" hidden></p>
   <div class="bg" id="bg"></div>
   <div class="more"><button class="btn" id="more" type="button">Ver todos</button></div>
+  <div class="mk">
+    <div><img src="img/m-hb.webp" alt="H.B. plus Bandamatic"><section><h3>H.B. plus Bandamatic</h3><p>Banda para reencauche fabricada en México, con presencia en más de 50 países y certificación ISO 9001:2015.</p></section></div>
+    <div><img src="img/m-premier.webp" alt="Premier"><section><h3>Premier</h3><p>Banda para reencauche. Consúltenos los diseños y medidas disponibles.</p></section></div>
+  </div>
   <p class="src">Diseños y medidas de los catálogos de H.B. plus Bandamatic. Por la flexibilidad del hule, las medidas pueden variar un poco. Confirme la disponibilidad con un asesor.</p>
 </div></section>
 
@@ -466,20 +468,28 @@ const $=i=>document.getElementById(i);
 const APP={largo:'Largo recorrido',regional:'Regional',urbano:'Urbano',mixto:'Mixto (carretera y lastre)',fuera:'Fuera de carretera',industrial:'Industrial',single:'Llanta sencilla ancha'};
 const AX={libre:'Eje libre',traccion:'Eje de tracción',ambos:'Eje libre y de tracción',multi:'Multitracción',single:'Single tire',industrial:'Industrial y montacarga'};
 const VEH=[['camion','Camión'],['bus','Bus'],['agricola','Agrícola'],['montacarga','Montacarga'],['industrial','Industrial']];
+/* qué aplicaciones del catálogo se muestran para cada equipo; para cambiarlo, edite la lista */
+const EQ={
+  camion:{g:['largo','regional','mixto','fuera','single']},
+  bus:{g:['urbano','regional']},
+  agricola:{g:['fuera'],t:'El catálogo no trae una línea exclusiva para tractor. Estas son las bandas para fuera de carretera; un asesor le confirma cuál sirve para su equipo.'},
+  montacarga:{g:['industrial']},
+  industrial:{g:['industrial','fuera']}
+};
 const TOUR=[['inspeccion','Inspección y raspado'],['escareado','Cementado y escareado'],['corte','Corte de banda y producto terminado']];
 const L=B.map(([n,g,e,d,s])=>({n,g,e,d,s:s.split(';').map(r=>{const[b,p,mm,i]=r.split('|');return{c:b+' '+n+' '+p,p:+p,mm:+mm,i}})}));
 const wa=m=>'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(m);
 const store={get(){try{return JSON.parse(localStorage.getItem('td-bandas'))||[]}catch(e){return[]}},set(v){try{localStorage.setItem('td-bandas',JSON.stringify(v))}catch(e){}}};
 const all=new Set(L.flatMap(b=>b.s.map(s=>s.c)));
-let pick=store.get().filter(c=>all.has(c)),app='',full=false;
+let pick=store.get().filter(c=>all.has(c)),app='',veh='',full=false;
 
 document.querySelectorAll('.wa').forEach(a=>a.href=wa(a.dataset.msg));
 $('yr').textContent=new Date().getFullYear();
 
 /* vehículos */
-$('vg').innerHTML=VEH.map(([k,n])=>`<button type="button" data-v="${n}"><img src="img/v-${k}.webp" alt=""><b>${n}</b><span>Cotizar</span></button>`).join('');
+$('vg').innerHTML=VEH.map(([k,n])=>`<button type="button" data-v="${k}"><img src="img/v-${k}.webp" alt=""><b>${n}</b><span>Ver bandas</span></button>`).join('');
 $('cVeh').innerHTML=VEH.map(v=>`<option>${v[1]}</option>`).join('')+'<option>Otro</option>';
-$('vg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('cVeh').value=b.dataset.v;$('cVeh').dispatchEvent(new Event('input',{bubbles:true}));$('contacto').scrollIntoView();$('cName').focus({preventScroll:true})});
+$('vg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('fq').value=$('fe').value=$('fw').value='';setVeh(b.dataset.v);$('bandas').scrollIntoView();$('fv').focus({preventScroll:true})});
 
 /* recorrido 360: dentro de la página en su propio dominio; en la vista previa de Claude abre otra pestaña */
 const preview=/claude/i.test(location.hostname)||(self!==top&&/claude/i.test(document.referrer));
@@ -491,15 +501,20 @@ $('tour').addEventListener('click',e=>{if(preview||e.metaKey||e.ctrlKey)return;e
 const rng=s=>{const p=[...new Set(s.map(x=>x.p))].sort((a,b)=>a-b);return p.length>1?p[0]+' a '+p[p.length-1]+'/32':p[0]+'/32'};
 const src=n=>'img/b/'+n.toLowerCase()+'.webp';
 $('chips').innerHTML=[['','Todas'],...Object.entries(APP)].map(([k,n])=>`<button type="button" class="chip" data-k="${k}">${n}</button>`).join('');
+$('fv').innerHTML='<option value="">Todos</option>'+VEH.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+$('fv').addEventListener('change',()=>setVeh($('fv').value));
+function setVeh(k){veh=k;app='';full=false;$('fv').value=k;if(k){$('cVeh').value=VEH.find(v=>v[0]===k)[1];$('cVeh').dispatchEvent(new Event('input',{bubbles:true}))}draw()}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){app=b.dataset.k;full=false;draw()}});
 for(const i of['fq','fe','fw'])$(i).addEventListener('input',()=>{full=false;draw()});
-$('clr').addEventListener('click',()=>{app='';full=false;$('fq').value=$('fe').value=$('fw').value='';draw()});
+$('clr').addEventListener('click',()=>{app=veh=$('fv').value='';full=false;$('fq').value=$('fe').value=$('fw').value='';draw()});
 $('more').addEventListener('click',()=>{full=true;draw()});
 function draw(){
   const q=$('fq').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''),ax=$('fe').value,w=parseInt($('fw').value,10);
-  const r=L.filter(b=>(!app||b.g===app)&&(!q||b.n.replace('-','').includes(q)||b.s.some(s=>s.c.replace(/[^A-Z0-9]/g,'').startsWith(q)))&&(!ax||b.e===ax||b.e==='ambos'||(ax==='traccion'&&b.e==='multi'))&&(!(w>=100)||b.s.some(s=>Math.abs(s.mm-w)<=2)));
+  const r=L.filter(b=>(!app||b.g===app)&&(!veh||EQ[veh].g.includes(b.g))&&(!q||b.n.replace('-','').includes(q)||b.s.some(s=>s.c.replace(/[^A-Z0-9]/g,'').startsWith(q)))&&(!ax||b.e===ax||b.e==='ambos'||(ax==='traccion'&&b.e==='multi'))&&(!(w>=100)||b.s.some(s=>Math.abs(s.mm-w)<=2)));
   $('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===app));
-  $('cnt').textContent=r.length?r.length+(r.length===1?' diseño':' diseños'):'No hay diseños con esos filtros. Pruebe otro ancho o consúltenos.';
+  $('chips').querySelectorAll('.chip').forEach(c=>c.hidden=!!veh&&(c.dataset.k?!EQ[veh].g.includes(c.dataset.k):EQ[veh].g.length<2));
+  $('vn').textContent=veh&&EQ[veh].t||'';$('vn').hidden=!$('vn').textContent;
+  $('cnt').textContent=r.length?r.length+(r.length===1?' diseño':' diseños')+(veh?' para '+(/la$|ial$/.test(veh)?'equipo ':'')+VEH.find(v=>v[0]===veh)[1].toLowerCase():''):'No hay diseños con esos filtros. Pruebe otro ancho o consúltenos.';
   const v=full?r:r.slice(0,18);
   $('bg').innerHTML=v.map(b=>`<button type="button" class="bc" data-n="${b.n}"><img src="${src(b.n)}" alt="Banda ${b.n}" loading="lazy"><b>${b.n}</b><span>${APP[b.g]}</span>${/single|ind/.test(b.e)?'':'<span>'+AX[b.e]+'</span>'}<span>${b.s.length} ${b.s.length===1?'medida':'medidas'}, ${rng(b.s)}</span></button>`).join('');
   $('more').parentNode.hidden=v.length===r.length;$('more').parentNode.style.display=v.length===r.length?'none':'';
