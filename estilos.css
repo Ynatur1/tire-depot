@@ -139,9 +139,6 @@ dialog::backdrop{background:rgba(10,8,6,.72)}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:#fff;border-radius:24px;padding:clamp(18px,3vw,34px)}
 .full{grid-column:1/-1}
 textarea.fld{min-height:104px;resize:vertical}
-.picks{display:flex;flex-wrap:wrap;gap:8px}
-.picks button{min-height:44px;border-radius:999px;border:0;background:var(--fog);padding:0 16px;font-weight:700;font-size:14px}
-.picks p{margin:0;font-size:15px;color:var(--steel)}
 .err{color:#A3170F;font-weight:700;margin:8px 0 0}
 .way{display:block;text-decoration:none;padding:20px 0;border-bottom:2px solid var(--ink)}
 .way small{display:block;font-size:15px;font-weight:600}
@@ -222,6 +219,12 @@ footer .bot{padding-top:20px;font-size:14px;color:#CFCBC4;display:flex;flex-wrap
 .lose{font-size:18px;font-weight:600;margin-bottom:22px}.lose b{font-weight:900}
 
 /* formulario de flotas */
+.qb{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:8px}.qb[hidden]{display:none}
+.qb h3{font-size:18px;font-weight:900;margin:0 0 12px;outline:none}.qb>a{display:inline-block;padding:8px 0;font-weight:700;font-size:15px;text-underline-offset:3px}
+.qb ul{list-style:none;margin:0;padding:0}.qb li{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.3fr) 44px;gap:12px;align-items:center;margin-bottom:10px}
+.qb img{width:64px;height:64px;object-fit:contain;background:var(--gold);border-radius:12px;padding:6px}
+.qb li b{display:block;font-size:18px;font-weight:900;line-height:1.2}.qb li span{font-size:14px;color:var(--steel)}
+.qb li button{width:44px;height:44px;border:0;background:none;font-size:24px;font-weight:700}
 .ct .cg{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:start}
 .q{scroll-margin-top:calc(var(--hd) + 16px)}
 .qs{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -248,7 +251,7 @@ footer .bot{padding-top:20px;font-size:14px;color:#CFCBC4;display:flex;flex-wrap
 .qd h3{font-size:26px;margin-bottom:14px;outline:none}
 @media(max-width:860px){.ct .cg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.vr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vr .vx{grid-column:1/-1;justify-self:end;height:40px}}
-@media(max-width:520px){.qp{grid-template-columns:minmax(0,1fr)}.qs li{font-size:12.5px}}
+@media(max-width:520px){.qb li{grid-template-columns:64px minmax(0,1fr) 44px}.qb select{grid-column:1/-1;grid-row:2}.qp{grid-template-columns:minmax(0,1fr)}.qs li{font-size:12.5px}}
 .way .wl{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px}.way .wl a{padding:8px 0;font-weight:700;font-size:15px;text-underline-offset:3px}
 
 /* carretera del costo por kilómetro */

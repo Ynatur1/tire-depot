@@ -128,12 +128,13 @@ function cotizacion({cfg,bandas}){
   }
   function resumen(d){
     return[`Hola, soy ${d.contacto}${d.puesto?' ('+d.puesto+')':''} de ${d.empresa}. Quisiera una propuesta para mi flota.`,
+      d.bandas.length&&`${d.bandas.length>1?'Bandas que me interesan':'Banda que me interesa'}: ${d.bandas.join(', ')}`,
       `Cédula ${d.tipoCedula.toLowerCase()}: ${d.cedula}`,`Teléfono: ${d.telefono}`,`Correo: ${d.correo}`,
       `Ubicación: ${d.canton}, ${d.provincia}. ${d.direccion}`,d.ubicacion&&`Mapa: https://maps.google.com/?q=${d.ubicacion}`,d.rutas&&`Rutas: ${d.rutas}`,
       `Tipo de flota: ${d.tipoFlota}`,
       `Vehículos: ${d.totalVehiculos}${d.totalLlantas?`, llantas: ${d.totalLlantas}`:''}`,
       ...d.vehiculos.map(v=>`- ${v.cantidad} ${v.equipo}, ${v.medida}${v.llantas?`, ${v.llantas} llantas c/u`:''}`),
-      d.bandas.length&&`Bandas: ${d.bandas.join(', ')}`,d.comentarios].filter(Boolean).join('\n');
+      d.comentarios].filter(Boolean).join('\n');
   }
   function listo(d,porWa){
     form.hidden=true;$('qdone').hidden=false;
