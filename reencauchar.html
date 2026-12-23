@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,900&display=swap">
-<link rel="stylesheet" href="estilos.css?v=16">
+<link rel="stylesheet" href="estilos.css?v=17">
 </head>
 <body>
 <header class="hd"><div class="in">
@@ -43,6 +43,27 @@
     <div><b>25 % a 50 %</b><p>menos por kilómetro cuando las dos llantas le cuestan lo mismo.</p></div>
     <div><b>Hasta el doble</b><p>de camino: un reencauche de 50.000 km recorre lo mismo que dos llantas económicas de 25.000 km.</p></div>
   </div>
+</div></section>
+
+<section class="sec" id="cuarta"><div class="in">
+  <div class="c4">
+    <div>
+      <h2>Reencauche tres veces y la cuarta llanta le sale casi gratis</h2>
+      <p class="lead">Aun al mismo precio, el reencauche gana en kilómetros. Pero además puede costarle entre 20 % y 30 % menos que una llanta nueva. En tres reencauches, ese ahorro suma entre el 60 % y el 90 % de lo que cuesta otra llanta.</p>
+      <div class="pk" role="group" aria-labelledby="pkL"><span id="pkL">Si cada reencauche le cuesta</span><div id="pk"><button type="button" data-p="20" aria-pressed="false">20 %</button><button type="button" data-p="25" aria-pressed="false">25 %</button><button type="button" data-p="30" aria-pressed="true">30 %</button></div><span>menos</span></div>
+      <ol class="su" id="su">
+        <li><b>Primer reencauche</b><span>lleva ahorrado</span><strong>30 %</strong></li>
+        <li><b>Segundo reencauche</b><span>lleva ahorrado</span><strong>60 %</strong></li>
+        <li><b>Tercer reencauche</b><span>lleva ahorrado</span><strong>90 %</strong></li>
+      </ol>
+    </div>
+    <div class="t4" id="t4" role="img" aria-label="Con tres reencauches ahorra el 90 % de otra llanta nueva">
+      <svg viewBox="0 0 400 400" aria-hidden="true"><circle class="tr" cx="200" cy="200" r="184" pathLength="180"/><circle class="go" cx="200" cy="200" r="160"/><circle class="pi" cx="200" cy="200" r="130"/><g transform="rotate(-90 200 200)"><circle class="ar" cx="200" cy="200" r="130" pathLength="100" stroke-dasharray="29 100" stroke-dashoffset="0"/><circle class="ar" cx="200" cy="200" r="130" pathLength="100" stroke-dasharray="29 100" stroke-dashoffset="-30"/><circle class="ar" cx="200" cy="200" r="130" pathLength="100" stroke-dasharray="29 100" stroke-dashoffset="-60"/></g><circle class="ce" cx="200" cy="200" r="102"/></svg>
+      <div><b id="t4n">90 %</b><span>de la cuarta llanta, ya ahorrado</span></div>
+    </div>
+  </div>
+  <div class="c4f"><p id="t4m"></p><p>Y como también rinde más, cada kilómetro le sale entre <b>40 % y 65 %</b> más barato que en una llanta económica nueva.</p></div>
+  <p class="c4n">Cuántas veces se puede reencauchar una llanta depende del estado de la carcasa. La revisamos antes de cada reencauche.</p>
 </div></section>
 
 <section class="sv" id="calculadora"><div class="in">
@@ -131,8 +152,19 @@ $('yr').textContent=new Date().getFullYear();
 const ids=['np','nk','rp','rk','q'],num=i=>+$(i).value.replace(/\D/g,'');
 const f=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'.'),km=n=>'₡'+n.toFixed(2).replace('.',',');
 const PRECIO='Quiero saber cuánto cuesta reencauchar mis llantas.';let tocado=false; /* los montos de ejemplo no se envían como datos del cliente */
+/* ahorro que se acumula en tres reencauches; cada uno cuesta de 20 a 30 % menos que la nueva (dato de Tire Depot) */
+let menos=30;
+function cuarta(np){
+  const s=menos*3;
+  [...$('su').children].forEach((li,i)=>{li.children[2].textContent=menos*(i+1)+' %'});
+  $('t4').querySelectorAll('.ar').forEach((a,i)=>{a.setAttribute('stroke-dasharray',menos-1+' 100');a.setAttribute('stroke-dashoffset',-menos*i)});
+  $('t4n').textContent=s+' %';$('t4').setAttribute('aria-label',`Con tres reencauches ahorra el ${s} % de otra llanta nueva`);
+  $('t4m').innerHTML=np?`Por ejemplo, si la llanta nueva cuesta ₡${f(np)}, en tres reencauches ahorra <b>₡${f(np*s/100)}</b>.`:'';$('t4m').hidden=!np;
+}
+$('pk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;menos=+b.dataset.p;$('pk').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cuarta(num('np'))});
 function calc(){
   const [np,nk,rp,rk,q]=ids.map(num);
+  cuarta(np);
   $('lose').innerHTML=np?`En una llanta de ₡${f(np)}, son <b>₡${f(np*CARCASA)}</b> que se van a la basura.`:'';
   if(!(np&&nk&&rp&&rk&&q)){for(const i of['cn','cr'])$(i).textContent='';$('bn').style.width=$('br').style.width='0';$('mil').textContent='';$('bl').textContent='';$('bt').textContent='Faltan datos';$('bp').textContent='Complete todas las casillas para ver el cálculo.';$('cw').dataset.nota=PRECIO;return}
   const a=np/nk,b=rp/rk,m=Math.max(a,b),d=rk*q,s=(a-b)*d,need=d/nk,lt=Math.round((need*PET.nueva-q*PET.re)/10)*10,p=Math.round((1-b/a)*100),t=q===1?'1 llanta':f(q)+' llantas';
@@ -153,6 +185,12 @@ $('cf').addEventListener('submit',e=>e.preventDefault());
 /* el formulario de cotización está en el inicio y recibe el motivo */
 document.querySelectorAll('[data-nota]').forEach(a=>a.addEventListener('click',()=>{try{sessionStorage.setItem('td-nota',a.dataset.nota)}catch(e){}}));
 calc();
+
+/* la cuarta llanta se llena cuando aparece en pantalla */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  $('t4').classList.add('off');
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();$('t4').classList.remove('off')}},{threshold:.4}).observe($('t4'));
+}
 
 /* carretera: las dos llantas salen juntas y cada una llega hasta donde rinde */
 {

@@ -291,3 +291,23 @@ footer .bot{padding-top:20px;font-size:14px;color:#CFCBC4;display:flex;flex-wrap
 .qh{margin:clamp(44px,5vw,72px) 0 22px;font-size:clamp(20px,2.2vw,28px);font-weight:900}
 @media(max-width:620px){.dl{grid-template-columns:minmax(0,1fr)}.d3{display:flex;align-items:center;justify-content:center;gap:18px}.d3 b{font-size:96px}.d3 span{margin:0;text-align:left;font-size:20px}
   .go3{grid-template-columns:minmax(0,1fr);border-left:4px solid var(--ink);margin-left:12px}.go3 li{border:0;padding:0 0 26px 28px}.go3 li:last-child{padding-bottom:0}.go3 li::before{top:0;left:-14px}}
+
+/* la cuarta llanta casi gratis */
+.c4{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px clamp(32px,6vw,96px);align-items:center}
+.c4 .lead{margin:18px 0 0}
+.pk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:28px 0 0;font-weight:700}.pk>div{display:flex;gap:8px}
+.pk button{font:inherit;font-weight:800;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.pk button:hover{background:var(--fog)}.pk button[aria-pressed=true]{background:var(--ink);color:#fff}
+.su{list-style:none;margin:24px 0 0;padding:0;border-top:2px solid var(--ink)}
+.su li{display:grid;grid-template-columns:minmax(0,1fr) auto 4.2em;gap:4px 20px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.su span{color:var(--steel)}.su strong{font-weight:900;font-size:clamp(20px,2vw,26px);text-align:right}
+.t4{position:relative;width:100%;max-width:440px;justify-self:center}.t4 svg{display:block;width:100%;height:auto}
+.t4 circle{fill:none}.t4 .tr{stroke:var(--ink);stroke-width:26;stroke-dasharray:4 1}.t4 .go{stroke:var(--ink);stroke-width:34}
+.t4 .pi{stroke:#4a453e;stroke-width:40}.t4 .ar{stroke:var(--gold);stroke-width:40;transition:stroke-dasharray .7s ease,stroke-dashoffset .4s ease}
+.t4 .ar:nth-child(2){transition-delay:.6s,0s}.t4 .ar:nth-child(3){transition-delay:1.2s,0s}.t4.off .ar{stroke-dasharray:0 100}
+.t4 .ce{fill:#fff}
+.t4>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.t4 b{font-weight:900;font-size:clamp(40px,4.4vw,60px);line-height:1}.t4 div span{font-weight:700;font-size:15px;line-height:1.25;margin-top:6px;max-width:9.5em}
+.c4f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px clamp(32px,6vw,96px);margin-top:clamp(32px,4vw,48px);font-size:clamp(17px,1.6vw,20px)}
+.c4f p{margin:0}.c4f b{font-weight:900}.c4n{margin:24px 0 0;font-size:15px;color:var(--steel)}
+@media(max-width:860px){.c4,.c4f{grid-template-columns:minmax(0,1fr)}.t4{max-width:340px}}
