@@ -34,11 +34,37 @@ function cotizacion({cfg,equipos,bandas,wa}){
   document.addEventListener('td-equipo',e=>{const r=$('cRows').children;if(r.length===1&&!lineas()[0].cantidad&&!lineas()[0].medida)r[0].querySelector('select').value=e.detail});
 
   /* ubicación */
+  const BUSCAR='https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=es'; /* convierte el punto en dirección; vacío = solo guarda el punto */
+  const PROV={SJ:'San José',A:'Alajuela',C:'Cartago',H:'Heredia',G:'Guanacaste',P:'Puntarenas',L:'Limón'};
+  const puesto={};let pidiendo=false;
+  /* llena un campo solo si está vacío o si lo que tiene lo puso este mismo botón */
+  function poner(i,v){const el=$(i);if(!v)return true;if(el.value.trim()&&el.value!==puesto[i])return false;el.value=puesto[i]=v;return true}
+  async function direccion(lat,lon){
+    if(!BUSCAR)return null;
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+    try{
+      const r=await fetch(`${BUSCAR}&lat=${lat.toFixed(5)}&lon=${lon.toFixed(5)}`,{signal:c.signal});if(!r.ok)return null;
+      const a=(await r.json()).address;if(!a)return null;
+      const prov=a.country_code==='cr'?PROV[(a['ISO3166-2-lvl4']||'').slice(3)]:a.country_code?'Fuera de Costa Rica':'';
+      const canton=a.county||(a.city_district||'').replace(/^Ciudad de /,'');
+      const partes=[[a.road,a.house_number].filter(Boolean).join(' '),a.neighbourhood||a.hamlet||a.suburb,a.village||a.town||a.city,canton,prov||a.state].filter((x,i,l)=>x&&l.indexOf(x)===i);
+      return partes.length?{prov,canton,texto:partes.join(', ')}:null;
+    }catch(e){return null}finally{clearTimeout(t)}
+  }
   $('cGeo').addEventListener('click',()=>{
-    if(!navigator.geolocation){$('cGeoS').textContent='Este navegador no comparte la ubicación. Basta con la dirección.';return}
-    $('cGeoS').textContent='Buscando su ubicación…';
-    navigator.geolocation.getCurrentPosition(p=>{geo=p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6);$('cGeoS').textContent='Ubicación agregada.';$('cGeo').textContent='Actualizar ubicación'},
-      ()=>{$('cGeoS').textContent='No pudimos obtener la ubicación. Basta con la dirección.'},{enableHighAccuracy:true,timeout:15000});
+    const di=t=>{$('cGeoS').textContent=t};
+    if(pidiendo)return;
+    if(!navigator.geolocation)return di('Este navegador no comparte la ubicación. Escriba la dirección.');
+    pidiendo=true;di('Buscando su ubicación…');
+    navigator.geolocation.getCurrentPosition(async p=>{
+      const{latitude:la,longitude:lo}=p.coords;geo=la.toFixed(6)+','+lo.toFixed(6);
+      const d=await direccion(la,lo);
+      if(d){poner('cProv',d.prov);poner('cCant',d.canton)}
+      const ok=poner('cDir',d?d.texto:'Punto en el mapa: '+geo);limpiar();
+      di(!ok?'Guardamos el punto en el mapa y dejamos la dirección que usted escribió.':d?'Listo. Revise la dirección y agregue señas si hace falta.':'Guardamos el punto en el mapa. Agregue las señas del lugar.');
+      if(d&&ok)$('cGeoS').insertAdjacentHTML('beforeend',' Datos de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>.');
+      $('cGeo').textContent='Actualizar ubicación';pidiendo=false;
+    },e=>{pidiendo=false;di(e.code===1?'El navegador no tiene permiso para ver su ubicación. Actívelo o escriba la dirección.':'No pudimos obtener la ubicación. Escriba la dirección.')},{enableHighAccuracy:true,timeout:15000});
   });
 
   /* fotos: se reducen en el teléfono antes de enviarlas */
