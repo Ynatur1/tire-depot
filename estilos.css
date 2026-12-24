@@ -316,3 +316,8 @@ footer .bot{padding-top:20px;font-size:14px;color:#CFCBC4;display:flex;flex-wrap
 .cli{margin-top:clamp(40px,5vw,72px);padding:clamp(24px,3vw,36px) clamp(22px,3vw,40px);background:var(--fog);border-radius:24px}
 .cli ul{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 36px}.cli b{font-weight:900;font-size:clamp(22px,2vw,28px);line-height:1.1;white-space:nowrap}.cli img{display:block}
 @media(max-width:1000px){.cli ul{justify-content:flex-start}}
+
+/* fotos de la reencauchadora */
+.hf{align-items:center}.hf h2{margin-bottom:18px}.hf img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:24px}
+.two img{height:auto}.ph{margin:0}.ph img{display:block}.ph figcaption{margin-top:10px;font-size:15px;font-weight:600}.bod{margin-top:28px}.bod img{width:100%;height:auto;border-radius:24px}
+@media(max-width:860px){.hf img{aspect-ratio:5/2;border-radius:18px}}
