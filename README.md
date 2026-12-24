@@ -12,8 +12,8 @@ Al cambiar `estilos.css`, suba el número de `estilos.css?v=` en las dos página
 
 `sitemap.xml`, `robots.txt`, los `<link rel="canonical">`, las etiquetas `og:` y los datos de la empresa (`application/ld+json` en `index.html`) llevan la dirección completa del sitio. Google solo lee `robots.txt` en la raíz de un dominio, así que empezará a servir cuando haya dominio propio.
 
-Al pasar a otro dominio, cambie la dirección en todos los archivos de una vez (ejemplo con tiredepotcr.com):
+El dominio está en el archivo `CNAME`. Al pasar a otro dominio, cámbielo ahí y en todos los archivos de una vez (ejemplo con otrodominio.com):
 
-    sed -i 's#https://ynatur1.github.io/tire-depot/#https://tiredepotcr.com/#g' index.html reencauchar.html sitemap.xml robots.txt README.md
+    sed -i "s#https://tiredepotcr.com/#https://otrodominio.com/#g" index.html reencauchar.html sitemap.xml robots.txt README.md
 
 Si cambia el teléfono, el correo o la dirección de la planta, actualice también los datos de la empresa en `index.html`.
